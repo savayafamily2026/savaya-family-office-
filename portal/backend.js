@@ -1,0 +1,232 @@
+/*
+ * Savaya backend adapter.
+ * The portal app was first built inside Claude, where it used Claude's page
+ * capabilities (db, user, sample, assets). This file provides the same calls,
+ * backed by Supabase (login, database, files) and the /api/savaya-claude
+ * function (Claude). The app code itself barely changes.
+ */
+(function () {
+  const CFG = window.SAVAYA_CONFIG;
+  const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+  });
+  const never = new Promise(() => {});
+
+  // Sign-in gate: no session → login page; signed in but not on the list → login page with a note.
+  const ready = (async () => {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { location.replace(CFG.loginPath); return never; }
+    const { data: role, error } = await sb.rpc('member_role');
+    if (error || !role) { await sb.auth.signOut(); location.replace(CFG.loginPath + '?denied=1'); return never; }
+    return { session, role, uid: session.user.id };
+  })();
+
+  const err = (e, code) => ({ code: code || (e && e.code === '42501' ? 'invalid_argument' : 'unavailable'), message: (e && e.message) || String(e) });
+  const check = ({ data, error }) => { if (error) throw err(error, 'invalid_argument'); return data; };
+
+  /* ---------- db: the document API the app uses ---------- */
+  // "deals"                → records where collection = deals
+  // "deals/<id>"           → one record
+  // "deals/<id>/log"       → logs of that record
+  // "deals/<id>/log/<lid>" → one log entry
+  const parse = (path) => {
+    const s = path.split('/').filter(Boolean);
+    if (s.length === 1) return { kind: 'records', collection: s[0] };
+    if (s.length === 2) return { kind: 'record', collection: s[0], id: s[1] };
+    if (s.length === 3) return { kind: 'logs', collection: s[0], parent: s[1] };
+    if (s.length === 4) return { kind: 'log', collection: s[0], parent: s[1], id: s[3] };
+    throw new TypeError('Unsupported path: ' + path);
+  };
+  const snapDoc = (row) => ({ id: row.id, exists: !!row, data: () => row && row.data, metadata: { fromCache: false, hasPendingWrites: false } });
+  const subs = new Set();
+  const refreshAll = (table) => subs.forEach((s) => s.table === table && s.refresh());
+
+  function query(path, order, limit) {
+    const p = parse(path);
+    const table = p.kind === 'records' ? 'records' : 'logs';
+    const run = async () => {
+      let q = sb.from(table).select('id,data');
+      q = q.eq('collection', p.collection);
+      if (p.kind === 'logs') q = q.eq('parent_id', p.parent);
+      if (order) q = q.order('data->' + order.field, { ascending: order.dir !== 'desc' });
+      if (limit) q = q.limit(limit);
+      const rows = check(await q);
+      const docs = rows.map(snapDoc);
+      return { docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: { fromCache: false, hasPendingWrites: false } };
+    };
+    const api = {
+      path,
+      where() { return api; },
+      orderBy: (field, dir) => query(path, { field, dir }, limit),
+      limit: (n) => query(path, order, n),
+      get: run,
+      onSnapshot(next, onError) {
+        let dead = false, timer = null;
+        const sub = {
+          table,
+          refresh() {
+            clearTimeout(timer);
+            timer = setTimeout(async () => {
+              try { const s = await run(); if (!dead) next(s); } catch (e) { if (!dead) onError && onError(e); }
+            }, 120);
+          }
+        };
+        subs.add(sub);
+        const filter = 'collection=eq.' + p.collection;
+        const ch = sb.channel('rt-' + table + '-' + path + '-' + Math.random().toString(36).slice(2))
+          .on('postgres_changes', { event: '*', schema: 'public', table, filter }, () => sub.refresh())
+          .subscribe();
+        sub.refresh();
+        return () => { dead = true; subs.delete(sub); sb.removeChannel(ch); };
+      },
+      doc: (id) => doc(path + '/' + (id || cryptoId())),
+      add: async (data) => {
+        const ref = doc(path + '/' + cryptoId());
+        await ref.set(data);
+        return ref;
+      }
+    };
+    return api;
+  }
+
+  const cryptoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+  function doc(path) {
+    const p = parse(path);
+    const isLog = p.kind === 'log';
+    const table = isLog ? 'logs' : 'records';
+    const key = (q) => { q = q.eq('id', p.id); return isLog ? q : q.eq('collection', p.collection); };
+    return {
+      id: p.id, path,
+      async get() {
+        const row = check(await key(sb.from(table).select('id,data')).maybeSingle());
+        return row ? snapDoc(row) : { id: p.id, exists: false, data: () => undefined, metadata: { fromCache: false, hasPendingWrites: false } };
+      },
+      async set(data) {
+        const row = isLog
+          ? { id: p.id, collection: p.collection, parent_id: p.parent, data }
+          : { collection: p.collection, id: p.id, data, updated_at: new Date().toISOString() };
+        check(await sb.from(table).upsert(row));
+        refreshAll(table);
+      },
+      async update(patch) {
+        if (isLog) {
+          const cur = check(await key(sb.from('logs').select('data')).maybeSingle());
+          if (!cur) throw err('not found', 'invalid_argument');
+          check(await key(sb.from('logs').update({ data: { ...cur.data, ...patch } })));
+        } else {
+          check(await sb.rpc('merge_record', { p_collection: p.collection, p_id: p.id, p_patch: patch }));
+        }
+        refreshAll(table);
+      },
+      async delete() {
+        check(await key(sb.from(table).delete()));
+        refreshAll(table);
+      },
+      collection: (sub) => query(path + '/' + sub),
+      onSnapshot(next, onError) {
+        return query(p.collection).onSnapshot((s) => {
+          const d = s.docs.find((x) => x.id === p.id);
+          next(d || { id: p.id, exists: false, data: () => undefined, metadata: { fromCache: false } });
+        }, onError);
+      }
+    };
+  }
+
+  const db = { doc, collection: (path) => query(path) };
+
+  /* ---------- user ---------- */
+  const user = {
+    id: async () => (await ready).uid,
+    me: async () => ({ id: (await ready).uid }),
+    isOwner: async () => (await ready).role === 'admin',
+    canEdit: async () => (await ready).role === 'admin',
+    can: async (what) => (what === 'data.write' ? (await ready).role !== 'viewer' : null),
+    async profiles(ids) {
+      const rows = check(await sb.from('profiles').select('id,name,avatar').in('id', ids));
+      const out = {};
+      rows.forEach((r) => (out[r.id] = { name: r.name || '', photo: r.avatar || '' }));
+      return out;
+    }
+  };
+
+  /* ---------- Claude, through /api/savaya-claude ---------- */
+  async function callClaude(body) {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(CFG.claudeApi, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (session && session.access_token) },
+      body: JSON.stringify(body)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw { code: r.status === 429 ? 'rate_limited' : r.status === 403 || r.status === 401 ? 'not_granted' : 'error', message: j.error || 'Claude request failed (' + r.status + ')' };
+    return j;
+  }
+  const textOf = (content) => (content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const sourcesOf = (content) => {
+    const out = [];
+    (content || []).forEach((b) => {
+      if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) b.content.forEach((r) => r.url && out.push({ url: r.url, title: r.title || r.url }));
+    });
+    return out;
+  };
+
+  async function sample(input, opts = {}) {
+    const messages = typeof input === 'string' ? [{ role: 'user', content: input }] : input.map((m) => ({ role: m.role, content: m.content }));
+    const tools = (opts.tools || []).map((t) => ({ name: t.name, description: t.description || '', input_schema: t.inputSchema || { type: 'object', properties: {} } }));
+    let sources = [];
+    for (let step = 0; step < 12; step++) {
+      if (opts.signal && opts.signal.aborted) throw { code: 'aborted', message: 'Stopped' };
+      const r = await callClaude({ messages, tools, tier: opts.modelTier || 'default', webSearch: !!opts.webSearch });
+      sources = sources.concat(sourcesOf(r.content));
+      if (r.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: r.content }); continue; }
+      if (r.stop_reason === 'tool_use' && tools.length) {
+        messages.push({ role: 'assistant', content: r.content });
+        const results = [];
+        for (const b of r.content.filter((x) => x.type === 'tool_use')) {
+          const t = opts.tools.find((x) => x.name === b.name);
+          let out, isError = false;
+          try { out = t ? await t.execute(b.input || {}) : 'Unknown tool'; } catch (e) { out = String((e && e.message) || e); isError = true; }
+          results.push({ type: 'tool_result', tool_use_id: b.id, content: JSON.stringify(out === undefined ? null : out).slice(0, 60000), is_error: isError });
+        }
+        messages.push({ role: 'user', content: results });
+        continue;
+      }
+      const text = textOf(r.content);
+      if (opts.onText) opts.onText({ text, delta: text });
+      return { text, truncated: r.stop_reason === 'max_tokens', sources };
+    }
+    throw { code: 'error', message: 'Claude took too many steps on this question.' };
+  }
+  sample.json = async (input, opts = {}) => {
+    const r = await sample(input, opts);
+    const t = r.text.replace(/```(?:json)?/g, '').trim();
+    const start = t.search(/[\[{]/);
+    const end = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
+    try { return JSON.parse(t.slice(start, end + 1)); } catch (e) { throw { code: 'error', message: 'Claude did not return readable JSON. Try again.' }; }
+  };
+  sample.limits = async () => ({ webSearch: true, images: false });
+
+  /* ---------- files (private Supabase storage) ---------- */
+  const assets = {
+    async upload(file) {
+      const path = cryptoId() + '/' + file.name.replace(/[^\w.\- ]+/g, '_');
+      check(await sb.storage.from('documents').upload(path, file, { contentType: file.type || 'application/octet-stream' }));
+      return { id: path, url: '', sizeBytes: file.size, contentType: file.type };
+    }
+  };
+  async function openFile(id) {
+    const w = window.open('', '_blank');
+    const { data, error } = await sb.storage.from('documents').createSignedUrl(id, 300);
+    if (error || !data) { if (w) w.close(); alert('Could not open this file.'); return; }
+    if (w) w.location.href = data.signedUrl; else location.href = data.signedUrl;
+  }
+
+  const namespaces = { db, user, sample, assets };
+  window.SavayaBackend = {
+    use: async (name) => { await ready; return namespaces[name] || null; },
+    openFile,
+    signOut: async () => { await sb.auth.signOut(); location.replace(CFG.loginPath); },
+    whoami: async () => { const r = await ready; return { email: r.session.user.email, role: r.role }; }
+  };
+})();

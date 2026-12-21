@@ -1,0 +1,21 @@
+{
+  "name": "Savaya Intelligence",
+  "short_name": "Savaya",
+  "start_url": "/portal",
+  "scope": "/portal/",
+  "display": "standalone",
+  "background_color": "#0b090c",
+  "theme_color": "#0b090c",
+  "icons": [
+    {
+      "src": "/portal/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/portal/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
