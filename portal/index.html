@@ -253,6 +253,51 @@ ul.nx,ol.feed,ul.mc{list-style:none;margin:0;padding:0}
 .lib-f .acts{flex-wrap:nowrap}
 .md{margin-top:6px;font-size:15px;line-height:1.55}.md h4{margin:18px 0 6px;font-size:16px}.md p{margin:0 0 10px}.md ul,.md ol{padding-inline-start:20px;margin:0 0 10px}.md li{margin:3px 0}.md hr{border:0;border-top:1px solid var(--line);margin:16px 0}.md code{font-size:13px;background:var(--card2);padding:1px 5px;border-radius:5px}
 .mdt{overflow-x:auto;margin:10px 0 14px}.mdt table{border-collapse:collapse;width:100%;font-size:13px}.mdt th,.mdt td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}.mdt tr:first-child th{background:var(--card2);font-weight:500}
+.qa-types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:2px 0 14px}
+.qa-types button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:13px;min-height:74px}
+.qa-types button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+.qa-types button[aria-pressed=true]{border-color:var(--paper);color:var(--ink);background:var(--card2)}
+@media(max-width:520px){.qa-types{grid-template-columns:repeat(3,1fr)}}
+.qa-in{position:relative}.qa-in input{font-size:20px;padding:16px 48px 16px 18px;border-radius:16px;background:#100d10}
+.qa-in .spin{position:absolute;right:16px;top:50%;width:18px;height:18px;margin-top:-9px;border:2px solid var(--line2);border-top-color:var(--ember);border-radius:50%;animation:qs .8s linear infinite}
+@keyframes qs{to{transform:rotate(360deg)}}
+.qa-res{margin-top:10px;display:grid;gap:2px}
+.qa-res .h{font-size:12px;color:var(--mute);padding:10px 4px 4px}
+.qa-opt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:12px;padding:10px 8px;cursor:pointer;color:var(--ink)}
+.qa-opt:hover,.qa-opt:focus-visible{background:var(--card2)}
+.qa-av{width:38px;height:38px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--paper)}
+.qa-opt b{font-weight:500;display:block}.qa-opt small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa-opt .loc{font-size:12px;color:var(--mute);white-space:nowrap}
+.qa-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mute)}
+.qa-foot button{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px 0}
+.qa-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:#120f12}
+.qa-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}.qa-top .qa-av{width:52px;height:52px;font-size:20px;border-radius:14px}
+.qa-top input{font-size:20px;font-weight:500;border:0;background:none;padding:0;min-height:0}
+.qa-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.qa-meta a{color:var(--mute)}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 14px}
+.qa-f{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line)}
+.qa-f span{font-size:12px;color:var(--mute)}
+.qa-f input,.qa-f textarea,.qa-f select{border:0;background:none;padding:2px 0;min-height:30px;font-size:15px;border-radius:0}
+.qa-f input:focus,.qa-f textarea:focus,.qa-f select:focus{outline:none;box-shadow:0 1px 0 var(--paper)}
+.qa-f.wide{grid-column:1/-1}.qa-f.blank input::placeholder,.qa-f.blank textarea::placeholder{color:#5b5357}
+.qa-ppl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.qa-p{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+.qa-p i{width:26px;height:26px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:600}
+.qa-p button{background:none;border:0;color:var(--mute);cursor:pointer;padding:0 2px;font-size:14px}
+.qa-src{font-size:12px;color:var(--mute);margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 12px}.qa-src a{color:var(--mute)}
+.mfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
+.mfacts div{padding:14px 16px 14px 0}.mfacts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.mfacts span{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}.mfacts b{font-weight:400;font-size:17px}
+@media(max-width:700px){.mfacts div+div{border-left:0;padding-left:0}.mfacts div{border-top:1px solid var(--line)}}
+.mloc{display:inline-flex;align-items:center;gap:6px}.mloc svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin-bottom:22px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:12px 14px;cursor:pointer;font-size:15px;white-space:nowrap;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--paper)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ppl>div{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px}
+.ppl i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}
+.ppl b{font-weight:500;display:block}.ppl small{color:var(--mute);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppl a{color:var(--ink)}
+.kvx{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;font-size:15px}.kvx dt{color:var(--mute)}.kvx dd{margin:0}
 .fh{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}.fh h3{font-size:18px}
 </style>
 <section id="v-library" class="view" hidden><div class="band"><div class="row-h"><h2>Library</h2><div class="acts" id="lib-acts"></div></div>
@@ -360,7 +405,7 @@ const PROC=[['sourcing','Sourcing'],['selection','Selection'],['construction','C
 const PRIMER=[['summary','Overview'],['valueChain','Value chain & economics'],['drivers','Drivers'],['metrics','Key metrics'],['players','Players'],['risks','Risks'],['questions','Questions to ask']];
 const F={
 deal:[{k:'name',l:'Company'},{k:'oneLiner',l:'One-liner',h:'what they do, in a sentence'},{k:'founders',l:'Founders'},{k:'sector',l:'Sector',list:'dl-secs2'},{k:'hq',l:'Based in',h:'city, country, e.g. San Francisco, USA',list:'dl-hq'},{k:'stage',l:'Stage',t:'select',o:ALLSTAGES},{k:'vehicle',l:'Vehicle',t:'select',o:VEHICLES},{k:'amount',l:'Our cheque',t:'number'},{k:'currency',l:'Currency',t:'select',o:CURS},{k:'website',l:'Website'},{k:'round',l:'Round',h:'e.g. Seed, Series A, secondary'},{k:'preMoney',l:'Pre-money valuation',h:'e.g. $20M'},{k:'roundSize',l:'Round size'},{k:'lead',l:'Lead investor'},{k:'ownership',l:'Our implied ownership',h:'e.g. 0.4%'},{k:'rights',l:'Our rights',h:'pro-rata, board seat, information rights'},{k:'nextStep',l:'Next step'},{k:'nextDue',l:'Next step due',t:'date'},{k:'startDate',l:'First contact',t:'date'},{k:'closeDate',l:'Completion date',t:'date'},{k:'owner',l:'Executed from',h:'entity or account, e.g. Savaya FO, Panacea',list:'dl-ent'},{k:'source',l:'Source / introduced by'},{k:'thesis.core',l:'What we believe',t:'area',r:4,h:'our thesis in a paragraph'},{k:'thesis.whyNow',l:'Why now',t:'area'},{k:'thesis.ourAngle',l:'Our angle',t:'area',h:'what we see or bring that others may not'},{k:'thesis.theirPitch',l:"Founder's pitch",t:'area',h:'their story, in their words'},{k:'notes',l:'Notes',t:'area'}],
-manager:[{k:'name',l:'Manager / fund'},{k:'firm',l:'Firm'},{k:'type',l:'Type',t:'select',o:MTYPES},{k:'status',l:'Our status',t:'select',o:MSTATUS},{k:'strategy',l:'Strategy',h:'e.g. seed fintech, buyout, multi-manager'},{k:'stageFocus',l:'Stage / size focus'},{k:'geography',l:'Geography'},{k:'sector',l:'Main sector',list:'dl-sec'},{k:'fundSize',l:'Fund size'},{k:'vintage',l:'Vintage'},{k:'terms',l:'Terms',t:'area',h:'fees, carry, GP commit, lock-up'},{k:'thesis.theirs',l:'Their thesis',t:'area',r:4},{k:'thesis.edge',l:'Their claimed edge',t:'area'},{k:'process.sourcing',l:'How they source',t:'area',r:2},{k:'process.selection',l:'How they select',t:'area',r:2},{k:'process.construction',l:'How they build the portfolio',t:'area',r:2},{k:'process.valueAdd',l:'How they add value',t:'area',r:2},{k:'process.exits',l:'How they exit',t:'area',r:2},{k:'trackRecord',l:'Track record',t:'area',h:'DPI / TVPI / IRR by fund, with dates and source'},{k:'team',l:'Team',t:'area'},{k:'thesis.ourAngle',l:'Our angle',t:'area',h:'where we agree, where we differ'},{k:'thesis.fit',l:'Fit with Savaya',t:'area'},{k:'notes',l:'Notes',t:'area'}],
+manager:[{k:'name',l:'Manager / fund'},{k:'firm',l:'Firm'},{k:'type',l:'Type',t:'select',o:MTYPES},{k:'hq',l:'Based in',h:'city, country',list:'dl-hq'},{k:'website',l:'Website'},{k:'summary',l:'Summary',t:'area',r:2},{k:'status',l:'Our status',t:'select',o:MSTATUS},{k:'strategy',l:'Strategy',h:'e.g. seed fintech, buyout, multi-manager'},{k:'stageFocus',l:'Stage / size focus'},{k:'geography',l:'Geography'},{k:'sector',l:'Main sector',list:'dl-sec'},{k:'fundSize',l:'Fund size'},{k:'vintage',l:'Vintage'},{k:'terms',l:'Terms',t:'area',h:'fees, carry, GP commit, lock-up'},{k:'thesis.theirs',l:'Their thesis',t:'area',r:4},{k:'thesis.edge',l:'Their claimed edge',t:'area'},{k:'process.sourcing',l:'How they source',t:'area',r:2},{k:'process.selection',l:'How they select',t:'area',r:2},{k:'process.construction',l:'How they build the portfolio',t:'area',r:2},{k:'process.valueAdd',l:'How they add value',t:'area',r:2},{k:'process.exits',l:'How they exit',t:'area',r:2},{k:'trackRecord',l:'Track record',t:'area',h:'DPI / TVPI / IRR by fund, with dates and source'},{k:'team',l:'Team',t:'area'},{k:'thesis.ourAngle',l:'Our angle',t:'area',h:'where we agree, where we differ'},{k:'thesis.fit',l:'Fit with Savaya',t:'area'},{k:'notes',l:'Notes',t:'area'}],
 sector:[{k:'name',l:'Sector'},{k:'focus',l:'Focus',h:'sub-segment or angle, e.g. AI infrastructure'},{k:'ourView',l:'Our view',t:'area',r:4,h:'what we believe about this sector today'},...PRIMER.map(([k,l])=>({k:'primer.'+k,l,t:'area',r:3}))]};
 const REL=['Active','Warm','Cold','Dormant'];
 const RELC={Active:'#c8d87e',Warm:'#d9944f',Cold:'#8a817a',Dormant:'#4f484b'};
@@ -494,7 +539,7 @@ function status(){const el=$('#status');let t='';
 function render(){status();document.body.classList.toggle('ro',!S.canWrite);
   const secs=[...new Set([...S.sectors.map(s=>s.name),...S.deals.map(d=>d.sector),...S.managers.map(m=>m.sector)].filter(Boolean))];
   $('#dl-sec').innerHTML=secs.map(s=>`<option value="${esc(s)}">`).join('');$('#dl-ent').innerHTML=[...new Set(S.deals.map(d=>d.owner&&entOf(d)).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('');
-  try{if(R.id)rDetail();else({home:rHome,deals:rDeals,managers:rMgrs,sectors:rSecs,library:rLib,ask:renderChat})[R.v]()}catch(e){console.error(e)}}
+  try{if(R.id)rDetail();else({home:rHome,deals:rDeals,managers:rMgrs,sectors:rSecs,library:rLib,ask:renderChat})[R.v]()}catch(e){console.error(e);const st=$('#status');st.textContent='Part of this page could not be drawn: '+(e?.message||e)+'. Send this message to your admin.';st.hidden=false}}
 
 function dealRow(d){const idx=STAGES.indexOf(d.stage);const A=d.assumptions||[];const un=A.filter(a=>a.status==='untested').length;
   return `<button class="brow" data-go="deal-${esc(d.id)}"><span class="bn"><b>${esc(d.name)}</b><small>${esc([d.sector,d.vehicle,money(d.amount,d.currency)].filter(Boolean).join(' · '))}</small>${d.nextStep?`<small>Next: ${esc(d.nextStep)}</small>`:''}</span>
@@ -550,7 +595,7 @@ function rHome(){const D=S.deals,closed=D.filter(d=>d.stage==='Closed'),live=D.f
   $('#h-prog').innerHTML=live.length?live.sort(byStage).map(d=>`<a href="#deal-${esc(d.id)}">${esc(d.name)}</a> <span class="mute">${esc(d.stage)}${+d.amount>0?' · '+esc(shortMoney(d.amount,d.currency)):''}</span>`).join('<span class="mute"> &nbsp;·&nbsp; </span>'):'<span class="mute">Nothing in progress.</span>';
   $('#h-prog-p').hidden=!live.length&&!closed.length}
 /* ---------- sector heat map ---------- */
-function secGroups(){const m=new Map();for(const d of S.deals){if(d.stage==='Passed')continue;const raw=(d.sector||'').trim(),k=raw.toLowerCase()||'~';if(!m.has(k))m.set(k,{name:raw||'No sector',deals:[]});m.get(k).deals.push(d)}return[...m.values()]}
+function secGroups(){const m=new Map();for(const d of S.deals){if(d.stage==='Passed')continue;const raw=String(d.sector||'').trim(),k=raw.toLowerCase()||'~';if(!m.has(k))m.set(k,{name:raw||'No sector',deals:[]});m.get(k).deals.push(d)}return[...m.values()]}
 const heatVal=a=>S.heatM==='$'?sum(a):a.length;
 const heatFmt=v=>v?(S.heatM==='$'?compact(v):String(v)):'';
 function heatBg(t){if(!t)return'background:rgba(255,255,255,.02)';const a=.1+.9*Math.pow(t,.75);return `background:rgba(201,88,58,${a.toFixed(3)});color:${a>.62?'#fff':'var(--ink)'}`}
@@ -612,7 +657,7 @@ function contactsHtml(M,q){const rows=[];for(const m of M)for(const c of m.conta
   ${R2.map(({c,m})=>`<tr><td><b>${esc(c.name||'—')}</b>${c.role?`<br><span class="mute small">${esc(c.role)}</span>`:''}</td><td><a href="#manager-${esc(m.id)}">${esc(m.name)}</a></td><td>${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'<span class="mute">—</span>'}</td><td>${c.phone?`<a href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}">${esc(c.phone)}</a>`:'<span class="mute">—</span>'}</td><td>${esc(m.ourContact||'—')}</td><td><span class="rel rel-${relOf(m)}">${relOf(m)}</span>${m.lastContact?`<br><span class="mute small">${esc(fd(m.lastContact))}</span>`:''}</td></tr>`).join('')}</tbody></table>`}
 const hqOf=d=>String(d.hq||'').replace(/\s+/g,' ').trim();
 const placeOf=d=>{const h=hqOf(d);if(!h)return'Not set';const p=h.split(',').map(x=>x.trim()).filter(Boolean);return p.length>1?p[0]+', '+p.at(-1):p[0]};
-function secRows(){const C=S.deals.filter(d=>d.stage==='Closed'),m=new Map();for(const d of C){const raw=(d.sector||'').trim(),k=raw.toLowerCase()||'~';if(!m.has(k))m.set(k,{name:raw||'Not tagged',deals:[]});m.get(k).deals.push(d)}return[...m.values()]}
+function secRows(){const C=S.deals.filter(d=>d.stage==='Closed'),m=new Map();for(const d of C){const raw=String(d.sector||'').trim(),k=raw.toLowerCase()||'~';if(!m.has(k))m.set(k,{name:raw||'Not tagged',deals:[]});m.get(k).deals.push(d)}return[...m.values()]}
 function rSecs(){segSet('seg-heat-s',S.heatM);const C=S.deals.filter(d=>d.stage==='Closed'),G=secRows(),val=a=>S.heatM==='$'?sum(a):a.length,fmt=v=>S.heatM==='$'?compact(v):String(v);
   const tagged=C.filter(d=>d.sector&&hqOf(d)).length;
   $('#s-sub').textContent=C.length?`${pl(C.length,'completed investment')} across ${pl(G.filter(g=>g.name!=='Not tagged').length,'sector')} and ${pl(new Set(C.filter(hqOf).map(placeOf)).size,'location')}.`:'No completed investments yet.';
@@ -674,19 +719,27 @@ function rDeal(d){const idx=STAGES.indexOf(d.stage),A=d.assumptions||[],cnt=s=>A
   <div class="band grid2">${docsPanel(d)}${dealMgrs(d)}</div>
   <div class="band">${logBlock()}</div>
   <div class="band w"><button class="btn danger" data-act="del">Delete deal</button></div>${ctaBar('Log update','log')}`}
-function rMgr(m){const t=m.thesis||{},p=m.process||{},d=m.ai?.decode,x=d?.r||{};
-  return head(m,'managers',[m.type,m.strategy,m.stageFocus,m.geography,m.fundSize&&'Fund: '+m.fundSize,m.vintage&&'Vintage '+m.vintage],'',`<h2>${esc(m.name)}</h2><div class="dfig"><span class="tag">${esc(m.status||'Watching')}</span><span class="delta">${convDelta(m.conviction)}</span></div>`)+
-  relPanel(m)+`<div class="band grid2">${convPanel(m)}<div class="vs"><div><h3>Their thesis</h3>${thesisPairs(t,[['theirs','What they believe'],['edge','Claimed edge']],'Not captured yet. Decode their material or edit to add it.')}</div><div><h3>Our angle</h3>${thesisPairs(t,[['ourAngle','Where we agree and differ'],['fit','Fit with Savaya']],'What do we think of their thesis? Edit to write our angle.')}</div></div></div>
-  <div class="band"><h3 style="margin-bottom:12px">How they invest</h3><div class="proc">${PROC.map(([k,l])=>`<div><b>${l}</b><p class="small pre">${p[k]?esc(p[k]):'<span class="mute">Unknown</span>'}</p></div>`).join('')}</div></div>
-  <div class="band grid2"><div class="panel"><h3>Track record & team</h3>${thesisPairs(m,[['trackRecord','Track record'],['team','Team']],'Not captured yet.')}</div><div class="panel"><h3>Terms</h3>${m.terms?`<p class="pre">${esc(m.terms)}</p>`:'<p class="mute">Fees, carry, GP commit and lock-up not captured yet.</p>'}${m.notes?`<h4>Notes</h4><p class="pre small">${esc(m.notes)}</p>`:''}</div></div>
-  <div class="band"><div class="row-h"><h3>Claude's reading</h3><div class="acts">${aiBtn('material','Decode material')}${aiBtn('research','Research public record')}</div></div>
-  ${d?`<div class="tc"><p>${esc(x.summary||'')}</p><div class="grid3"><div>${lst('Strengths',x.strengths)}</div><div>${lst('Concerns',x.concerns)}</div><div>${lst('Questions for them',x.questions)}</div></div>${x.vsOurs?`<h4>Against our angle</h4><p>${esc(x.vsOurs)}</p>`:''}${srcs(x.sources)}
-  <p class="mute small" style="margin-top:10px">${d.src==='web'?(d.live===false?"From Claude's general knowledge (web search was unavailable), so it may be out of date":'From public sources via web search'):'From material the team pasted'}, ${ft(d.at)}.</p><button class="btn w" data-act="apply-decode">Fill empty profile fields from this</button></div>`:'<p class="mute">Paste their LP letter or deck to break down how they think and invest, or let Claude pull together the public record. Then set it against our angle.</p>'}</div>
-  <div class="band">${ddBlock(m,DD_MGR,'the manager')}</div>
-  <div class="band grid2">${strList(m,'questions','Open questions for them','None yet.')}${strList(m,'risks','Concerns','None logged.')}</div>
-  <div class="band grid2">${docsPanel(m)}<div></div></div>
-  <div class="band">${logBlock()}</div>
-  <div class="band w"><button class="btn danger" data-act="del">Delete manager</button></div>${ctaBar('Log update','log')}`}
+const MTABS=[['overview','Overview'],['thesis','Thesis'],['research','Research'],['dd','Diligence'],['files','Files & activity']];
+function rMgr(m){if(S.mTabFor!==m.id){S.mTabFor=m.id;S.mTab='overview'}const t=m.thesis||{},p=m.process||{},d=m.ai?.decode,x=d?.r||{},tab=MTABS.some(z=>z[0]===S.mTab)?S.mTab:'overview',P=m.contacts||[],L=(m.dealIds||[]).map(id=>S.deals.find(z=>z.id===id)).filter(Boolean);
+  const facts=[['Type',m.type],['Fund size',m.fundSize],['Vintage',m.vintage],['Strategy',m.strategy],['Stage focus',m.stageFocus],['Geography',m.geography]].filter(z=>z[1]);
+  const top=`<div class="band hero dhead" style="padding-top:18px"><div class="glow" style="opacity:.55"></div><div class="dtop"><a class="circ" href="#managers" aria-label="Back to managers">‹</a><span></span><button class="circ w" data-act="edit" aria-label="Edit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
+  <div class="row-h" style="align-items:flex-end;flex-wrap:wrap;gap:14px"><div><h2>${esc(m.name)}</h2><div class="qa-meta" style="margin-top:10px;font-size:15px">${m.firm&&m.firm!==m.name?`<span>${esc(m.firm)}</span>`:''}${m.hq?`<span class="mloc">${pin}${esc(m.hq)}</span>`:''}${okUrl(m.website)?`<a href="${esc(m.website)}" target="_blank" rel="noopener">${esc(host(m.website))}</a>`:''}</div></div>
+  <div class="acts"><span class="rel rel-${relOf(m)}">${relOf(m)}</span><span class="tag">${esc(m.status||'Watching')}</span>${m.conviction?`<span class="tag">${esc(m.conviction)}/10</span>`:''}</div></div>
+  ${facts.length?`<div class="mfacts">${facts.map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')}</div>`:`<p class="mute" style="margin-top:16px">No details yet. <button class="btn w" data-act="edit" style="margin-inline-start:8px">Add details</button></p>`}
+  ${m.summary?`<p style="max-width:70ch;margin-top:18px;color:#d9d1c9">${esc(m.summary)}</p>`:''}</div>`;
+  const tabs=`<div class="band" style="padding-bottom:0"><div class="tabs" role="tablist">${MTABS.map(([k,l])=>`<button role="tab" data-act="m-tab" data-k="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}</div></div>`;
+  let body='';
+  if(tab==='overview')body=`<div class="band" style="padding-top:0"><div class="row-h" style="margin-bottom:12px"><h3>People</h3><div class="acts">${P.some(c=>c.email)?`<a class="btn" href="mailto:${esc(P.filter(c=>c.email).map(c=>c.email).join(','))}">Email all</a>`:''}<button class="btn w" data-act="rel-edit">Edit</button></div></div>
+    ${P.length?`<div class="ppl">${P.map(c=>`<div><i>${esc(ini(c.name))}</i><span style="min-width:0"><b>${okUrl(c.linkedin)?`<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">${esc(c.name||'—')}</a>`:esc(c.name||'—')}</b><small>${esc(c.role||'')}</small>${c.email?`<small><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></small>`:''}</span></div>`).join('')}</div>`:'<p class="mute">No people yet.</p>'}</div>
+    <div class="band grid2"><div class="panel"><div class="row-h"><h3>Relationship</h3><button class="btn w" data-act="rel-edit">Edit</button></div><dl class="kvx" style="margin-top:10px"><dt>Knows them</dt><dd>${esc(m.ourContact||'—')}</dd><dt>Last contact</dt><dd>${m.lastContact?esc(fd(m.lastContact)):'—'}</dd><dt>Deals together</dt><dd>${L.length?L.map(z=>`<a href="#deal-${esc(z.id)}">${esc(z.name)}</a>`).join(', '):'—'}</dd></dl></div>${convPanel(m)}</div>`;
+  if(tab==='thesis')body=`<div class="band grid2" style="padding-top:0"><div class="panel"><h3>Their thesis</h3>${thesisPairs(t,[['theirs','What they believe'],['edge','Claimed edge']],'Not captured yet.')}</div><div class="panel"><h3>Our angle</h3>${thesisPairs(t,[['ourAngle','Where we agree and differ'],['fit','Fit with Savaya']],'Not written yet.')}</div></div>
+    <div class="band"><h3 style="margin-bottom:12px">How they invest</h3><dl class="kvx">${PROC.map(([k,l])=>`<dt>${l}</dt><dd class="pre">${p[k]?esc(p[k]):'<span class="mute">—</span>'}</dd>`).join('')}<dt>Track record</dt><dd class="pre">${m.trackRecord?esc(m.trackRecord):'<span class="mute">—</span>'}</dd><dt>Team</dt><dd class="pre">${m.team?esc(m.team):'<span class="mute">—</span>'}</dd><dt>Terms</dt><dd class="pre">${m.terms?esc(m.terms):'<span class="mute">—</span>'}</dd></dl>${m.notes?`<h4>Notes</h4><p class="pre small">${esc(m.notes)}</p>`:''}</div>`;
+  if(tab==='research')body=`<div class="band" style="padding-top:0"><div class="row-h"><h3>Claude's reading</h3><div class="acts">${aiBtn('material','Decode material')}${aiBtn('research','Research online')}</div></div>
+    ${d?`<div class="tc"><p>${esc(x.summary||'')}</p><div class="grid3"><div>${lst('Strengths',x.strengths)}</div><div>${lst('Concerns',x.concerns)}</div><div>${lst('Questions for them',x.questions)}</div></div>${x.vsOurs?`<h4>Against our angle</h4><p>${esc(x.vsOurs)}</p>`:''}${srcs(x.sources)}<p class="mute small" style="margin-top:10px">${d.src==='web'?'From public sources':'From pasted material'}, ${ft(d.at)}.</p><button class="btn w" data-act="apply-decode">Fill empty fields from this</button></div>`:'<p class="mute">Paste their material or research them online.</p>'}
+    ${(m.sources||[]).length?`<div class="qa-src" style="margin-top:16px">Profile sources: ${(m.sources||[]).filter(z=>okUrl(z.url)).map(z=>`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(host(z.url))}</a>`).join('')}</div>`:''}</div>`;
+  if(tab==='dd')body=`<div class="band" style="padding-top:0">${ddBlock(m,DD_MGR,'the manager')}</div><div class="band grid2">${strList(m,'questions','Open questions','None yet.')}${strList(m,'risks','Concerns','None logged.')}</div>`;
+  if(tab==='files')body=`<div class="band grid2" style="padding-top:0">${docsPanel(m)}<div></div></div><div class="band">${logBlock()}</div><div class="band w"><button class="btn danger" data-act="del">Delete manager</button></div>`;
+  return top+tabs+body+ctaBar('Log update','log')}
 function rSec(s){const nm=s.name.toLowerCase(),D=S.deals.filter(d=>(d.sector||'').toLowerCase()===nm),M=S.managers.filter(m=>(m.sector||'').toLowerCase()===nm),pr=s.primer||{},has=PRIMER.some(([k])=>pr[k]),tst=s.ai?.test;
   return head(s,'sectors',[s.focus])+
   `<div class="band grid2"><div class="panel"><div class="row-h"><h3>Our view</h3>${aiBtn('ptest','Pressure-test it')}</div>${s.ourView?`<p class="pre">${esc(s.ourView)}</p>`:'<p class="mute">What do we believe about this sector? Edit to write it, then pressure-test it.</p>'}
@@ -847,6 +900,72 @@ function libCodeSheet(){sheet('Change the library code',`<form id="sf"><div clas
 function libDelSheet(x){sheet('Delete '+x.title+'?',`<p>This removes the file from the library for everyone. It can't be undone.</p><div class="sfoot"><button class="btn" data-act="close">Cancel</button><button class="btn danger" data-act="lib-del-do">Delete</button></div>`);
   S.sheetAct={'lib-del-do':async()=>{try{await lib.remove(x);closeSheet();toast('Deleted.');await libLoad()}catch(e){toast(e?.message||'Could not delete.')}}}}
 
+/* ---------- quick add: pick a type, type a name, Claude finds and fills ---------- */
+const QT=[['vc','VC fund','VC fund','<path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/>'],['fof','Fund of funds','Fund of funds','<circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="9" r="3.5"/><circle cx="12" cy="16" r="3.5"/>'],['pe','PE / growth','Growth / PE fund','<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>'],['spv','SPV lead','SPV / syndicate lead','<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M9 15h3"/>'],['co','Start-up',null,'<path d="M12 3c3 2 5 6 5 10l-5 4-5-4c0-4 2-8 5-10z"/><circle cx="12" cy="10" r="1.6"/><path d="M8 17l-2 4M16 17l2 4"/>']];
+const qaCache={};let qaT=null;
+const ini=n=>String(n||'?').replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
+function quickAdd(kind){S.qa={t:kind==='deal'?'co':'vc',q:'',cands:null,busy:0,filling:null,prof:null,err:'',seq:0};
+  sheet(kind==='deal'?'Add a company':'Add a manager','<div id="qa"></div>');qaShell()}
+function qaShell(){const Q=S.qa,el=$('#qa');if(!el)return;
+  if(Q.prof){qaReview();return}
+  el.innerHTML=`<div class="qa-types" role="radiogroup" aria-label="What are you adding">${QT.map(([k,l,,ic])=>`<button type="button" role="radio" data-act="qa-type" data-k="${k}" aria-pressed="${k===Q.t}" aria-checked="${k===Q.t}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</button>`).join('')}</div>
+  <div class="qa-in"><input id="qa-n" autocomplete="off" spellcheck="false" placeholder="${Q.t==='co'?'Company name':'Fund or firm name'}" aria-label="Name" value="${esc(Q.q)}"><span class="spin" id="qa-sp" hidden></span></div>
+  <div class="qa-res" id="qa-res" aria-live="polite"></div>
+  <div class="qa-foot"><span>${ai?'Searches online as you type':'Online search is off here'}</span><button type="button" data-act="qa-manual">Enter details by hand</button></div>`;
+  qaRes();setTimeout(()=>{const i=$('#qa-n');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},30)}
+function qaRes(){const Q=S.qa,el=$('#qa-res');if(!el)return;$('#qa-sp').hidden=!Q.busy&&!Q.filling;
+  const q=Q.q.trim().toLowerCase(),isCo=Q.t==='co',book=q.length>=2?(isCo?S.deals:S.managers).filter(r=>String(r.name||'').toLowerCase().includes(q)||String(r.firm||'').toLowerCase().includes(q)).slice(0,4):[];
+  let h='';
+  if(book.length)h+=`<div class="h">Already in our book</div>`+book.map(r=>`<button type="button" class="qa-opt" data-act="qa-open" data-k="${esc((isCo?'deal-':'manager-')+r.id)}"><span class="qa-av">${esc(ini(r.name))}</span><span><b>${esc(r.name)}</b><small>${esc(isCo?(r.stage||''):(r.type||''))}</small></span><span class="loc">${r.hq?pin.replace('<svg','<svg style="width:12px;height:12px;vertical-align:-1px;stroke:currentColor;fill:none"')+' '+esc(r.hq):'Open'}</span></button>`).join('');
+  if(Q.filling)h+=`<div class="h">Building the profile for ${esc(Q.filling.name)}: location, people, strategy…</div>`;
+  else if(Q.cands&&Q.cands.length)h+=`<div class="h">Found online</div>`+Q.cands.map((c,i)=>`<button type="button" class="qa-opt" data-act="qa-pick" data-i="${i}"><span class="qa-av">${esc(ini(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc([c.firm&&c.firm!==c.name?c.firm:'',c.oneLiner].filter(Boolean).join(' · ')||host(c.website))}</small></span><span class="loc">${c.hq?esc(c.hq):''}</span></button>`).join('');
+  else if(Q.cands&&!Q.cands.length&&!Q.busy)h+=`<div class="h">Nothing found online for "${esc(Q.q.trim())}". Keep typing, or enter it by hand.</div>`;
+  else if(Q.busy)h+=`<div class="h">Searching online…</div>`;
+  if(Q.err)h+=`<div class="h down">${esc(Q.err)}</div>`;
+  el.innerHTML=h}
+function qaInput(v){const Q=S.qa;if(!Q)return;Q.q=v;Q.err='';clearTimeout(qaT);const t=v.trim(),key=Q.t+'|'+t.toLowerCase();
+  if(qaCache[key]){Q.cands=qaCache[key];Q.busy=0;qaRes();return}Q.cands=null;qaRes();if(t.length<3||!ai)return;qaT=setTimeout(()=>qaSearch(t),650)}
+async function qaSearch(q){const Q=S.qa,my=++Q.seq,key=Q.t+'|'+q.toLowerCase(),isCo=Q.t==='co',lab=QT.find(x=>x[0]===Q.t)[1];Q.busy=1;qaRes();
+  try{const r=await ai.json(`Find up to 4 real ${isCo?'startups or private companies':'investment firms or funds ('+lab+')'} whose name matches "${q}". The person is still typing, so treat it as the start of a name. Use web search. Only list entities that appear in the search results. Return JSON only, no prose: [{"name":"","firm":"${isCo?'':'management company or parent firm'}","hq":"City, Country","website":"https://...","oneLiner":"what they ${isCo?'build':'invest in'}, under 10 words"}]. Return [] if nothing fits.`,{modelTier:'quick',webSearch:true});
+    if(S.qa!==Q||my!==Q.seq)return;const c=(Array.isArray(r)?r:Array.isArray(r?.results)?r.results:[]).filter(x=>x&&x.name).slice(0,4).map(x=>({name:String(x.name),firm:String(x.firm||''),hq:String(x.hq||''),website:okUrl(x.website)?x.website:'',oneLiner:String(x.oneLiner||'')}));
+    qaCache[key]=c;Q.cands=c}
+  catch(e){if(S.qa===Q&&my===Q.seq)Q.err=e?.code==='rate_limited'?'Search is busy. Pause a moment and keep typing.':/not connected|ANTHROPIC/i.test(e?.message||'')?'Online search needs the Claude key in Vercel.':'Search failed: '+(e?.message||'error')}
+  finally{if(S.qa===Q&&my===Q.seq){Q.busy=0;qaRes()}}}
+async function qaPick(c){const Q=S.qa,isCo=Q.t==='co';Q.filling=c;Q.seq++;qaRes();
+  const shape=isCo?`{"name":"","website":"","oneLiner":"","sector":"one of: ${SECS.join(', ')}","hq":"City, Country","founders":"names, comma separated","founded":"year","lastRound":"stage, amount and date of latest round","investors":"notable investors","people":[{"name":"","role":"","linkedin":"https://... only if found"}],"sources":[{"title":"","url":"https://..."}]}`
+    :`{"name":"","firm":"","type":"one of: ${MTYPES.join(', ')}","hq":"City, Country","website":"","strategy":"short","stageFocus":"","geography":"","sector":"main sector","fundSize":"latest fund size with currency","vintage":"year of latest fund","summary":"2 sentences","theirThesis":"","edge":"","trackRecord":"notable portfolio companies or results","people":[{"name":"","role":"Managing Partner etc.","linkedin":"https://... only if found"}],"sources":[{"title":"","url":"https://..."}]}`;
+  try{const r=await ai.json(`Build a factual profile of ${isCo?'the company':'the investment firm'} "${c.name}"${c.website?' ('+c.website+')':''}${c.hq?', based in '+c.hq:''}. Use web search. Find where it is based and ${isCo?'its founders and leadership':'its managing partners and investment team'}. Only state what sources support; leave a field as "" rather than guess. Never invent emails. Return JSON only in this shape: ${shape}`,{modelTier:'default',webSearch:true});
+    if(S.qa!==Q)return;const P=r&&typeof r==='object'&&!Array.isArray(r)?r:{};
+    P.name=P.name||c.name;P.website=okUrl(P.website)?P.website:c.website;P.hq=P.hq||c.hq;
+    P.people=(Array.isArray(P.people)?P.people:[]).filter(x=>x&&x.name).slice(0,10).map(x=>({name:String(x.name),role:String(x.role||''),linkedin:okUrl(x.linkedin)?x.linkedin:''}));
+    P.sources=(Array.isArray(P.sources)?P.sources:[]).filter(x=>okUrl(x?.url)).slice(0,8);Q.prof=P;Q.filling=null;qaShell()}
+  catch(e){if(S.qa!==Q)return;Q.filling=null;Q.err='Could not build the profile: '+(e?.message||'error')+'. You can enter it by hand.';qaRes()}}
+const QF={co:[['oneLiner','What they do',1],['sector','Sector'],['hq','Based in'],['founders','Founders'],['founded','Founded'],['lastRound','Latest round',1],['investors','Investors',1]],
+  m:[['firm','Firm'],['hq','Based in'],['fundSize','Fund size'],['vintage','Vintage'],['strategy','Strategy'],['stageFocus','Stage focus'],['geography','Geography'],['sector','Main sector'],['summary','Summary',1],['trackRecord','Track record',1]]};
+function qaReview(){const Q=S.qa,P=Q.prof,isCo=Q.t==='co',fs=isCo?QF.co:QF.m,el=$('#qa');
+  const f=([k,l,w])=>`<label class="qa-f${w?' wide':''}${P[k]?'':' blank'}"><span>${esc(l)}</span>${w?`<textarea data-qf="${k}" rows="2" placeholder="Not found">${esc(P[k]||'')}</textarea>`:`<input data-qf="${k}" value="${esc(P[k]||'')}" placeholder="Not found"${k==='sector'?' list="dl-secs2"':k==='hq'?' list="dl-hq"':''}>`}</label>`;
+  el.innerHTML=`<form id="sf"><div class="qa-card"><div class="qa-top"><span class="qa-av">${esc(ini(P.name))}</span><div style="flex:1;min-width:0"><input data-qf="name" value="${esc(P.name||'')}" aria-label="Name" required>
+  <div class="qa-meta">${isCo?'<span>Start-up</span>':`<select data-qf="type" aria-label="Type" style="width:auto;border:0;background:none;padding:0;min-height:0;font-size:13px;color:var(--mute)">${MTYPES.map(o=>`<option ${o===(P.type||QT.find(x=>x[0]===Q.t)[2])?'selected':''}>${esc(o)}</option>`).join('')}</select>`}${P.hq?`<span class="mloc">${pin}${esc(P.hq)}</span>`:''}${P.website?`<a href="${esc(P.website)}" target="_blank" rel="noopener">${esc(host(P.website))}</a>`:''}</div></div></div>
+  <div class="qa-grid">${fs.map(f).join('')}</div>
+  <div class="qa-f wide" style="border-top:1px solid var(--line)"><span>${isCo?'Team':'People'}${P.people.length?' · '+P.people.length:''}</span><div class="qa-ppl" id="qa-ppl">${P.people.map((x,i)=>`<span class="qa-p"><i>${esc(ini(x.name))}</i>${x.linkedin?`<a href="${esc(x.linkedin)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(x.name)}</a>`:esc(x.name)}${x.role?` <span class="mute">${esc(x.role)}</span>`:''}<button type="button" data-act="qa-pdel" data-i="${i}" aria-label="Remove ${esc(x.name)}">×</button></span>`).join('')||'<span class="mute small">None found</span>'}</div></div>
+  <div class="qa-src">Found online by Claude${P.sources.length?': '+P.sources.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(host(x.url))}</a>`).join(' '):''}. Check what matters before relying on it.</div></div>
+  <div class="sfoot"><button type="button" class="btn" data-act="qa-back">Back</button><button class="btn pri" id="qa-save">${isCo?'Add company':'Add manager'}</button></div></form>`;
+  S.onSave=qaSave}
+async function qaSave(){const Q=S.qa,P=Q.prof,isCo=Q.t==='co';document.querySelectorAll('[data-qf]').forEach(i=>P[i.dataset.qf]=i.value.trim());if(!P.name){toast('Add a name first.');return}
+  const now=Date.now(),b=$('#qa-save');b.disabled=true;b.textContent='Adding…';
+  const people=P.people.map(x=>({name:x.name,role:x.role,email:'',phone:'',linkedin:x.linkedin||''})),srcs=P.sources.map(x=>({title:String(x.title||host(x.url)),url:x.url}));
+  const o=isCo?{name:P.name,website:P.website||'',oneLiner:P.oneLiner||'',sector:P.sector||'',hq:P.hq||'',founders:P.founders||'',stage:'Sourced',currency:'USD',startDate:today(),notes:[P.founded&&'Founded '+P.founded,P.lastRound&&'Latest round: '+P.lastRound,P.investors&&'Investors: '+P.investors].filter(Boolean).join('\n'),team:people,sources:srcs}
+    :{name:P.name,firm:P.firm||'',type:MTYPES.includes(P.type)?P.type:(QT.find(x=>x[0]===Q.t)[2]||'Other'),status:'Watching',rel:'Cold',hq:P.hq||'',website:P.website||'',strategy:P.strategy||'',stageFocus:P.stageFocus||'',geography:P.geography||'',sector:P.sector||'',fundSize:P.fundSize||'',vintage:P.vintage||'',summary:P.summary||'',trackRecord:P.trackRecord||'',thesis:{theirs:P.theirThesis||'',edge:P.edge||''},contacts:people,sources:srcs};
+  const col=isCo?'deals':'managers',id=slug(o.name);
+  try{await db.doc(col+'/'+id).set({...o,createdAt:now,updatedAt:now,by:S.me});if(P.sources.length||P.people.length)await db.collection(col+'/'+id+'/log').add({at:now,by:S.me,kind:'update',text:'Added with an online profile built by Claude ('+pl(P.sources.length,'source')+').'});
+    closeSheet();S.qa=null;go((isCo?'deal-':'manager-')+id);toast(isCo?'Company added.':'Manager added.')}
+  catch(e){b.disabled=false;b.textContent=isCo?'Add company':'Add manager';toast(errMsg(e))}}
+document.addEventListener('input',e=>{if(e.target.id==='qa-n')qaInput(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id==='qa-n'&&e.key==='Enter'){e.preventDefault();const f=document.querySelector('#qa-res .qa-opt');if(f)f.click()}});
+
 /* ---------- sheets & forms ---------- */
 const SF='<div class="sfoot"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Save</button></div>';
 const micB=id=>`<button type="button" class="ic mic" data-act="mic" data-k="${id}">Dictate</button>`;
@@ -967,6 +1086,7 @@ async function act(a,t){const r=cur(),k=t.dataset.k;
   switch(a){
   case 'close':closeSheet();break;
   case 'pipe-m':S.pipeM=k;render();break;
+  case 'm-tab':S.mTab=k;render();break;
   case 'tl-m':S.tlM=k;render();break;
   case 'all-closed':S.stageF='';S.dealF='closed';break;
   case 'heat-m':S.heatM=k;render();break;
@@ -989,8 +1109,14 @@ async function act(a,t){const r=cur(),k=t.dataset.k;
   case 'lib-folder':S.lib.folder=k;render();break;
   case 'lib-open':{const x=S.lib.docs.find(y=>y.id===k);if(x)lib.open(x).catch(e=>{toast(e?.message||'Could not open.');if(/row-level|not found|security/i.test(e?.message||''))libCheck()})}break;
   case 'lib-del':{const x=S.lib.docs.find(y=>y.id===k);if(x)libDelSheet(x)}break;
-  case 'new-deal':if(W())editRec('deal',null);break;
-  case 'new-manager':if(W())editRec('manager',null);break;
+  case 'new-deal':if(W())quickAdd('deal');break;
+  case 'new-manager':if(W())quickAdd('manager');break;
+  case 'qa-type':if(S.qa){S.qa.t=k;S.qa.cands=null;S.qa.seq++;S.qa.busy=0;qaShell();qaInput(S.qa.q)}break;
+  case 'qa-pick':if(S.qa?.cands)qaPick(S.qa.cands[+t.dataset.i]);break;
+  case 'qa-open':closeSheet();S.qa=null;go(k);break;
+  case 'qa-back':if(S.qa){S.qa.prof=null;qaShell()}break;
+  case 'qa-pdel':if(S.qa?.prof){document.querySelectorAll('[data-qf]').forEach(i=>S.qa.prof[i.dataset.qf]=i.value);S.qa.prof.people.splice(+t.dataset.i,1);qaReview()}break;
+  case 'qa-manual':{const Q=S.qa;if(!Q)break;Q.prof={name:Q.q.trim(),people:[],sources:[],type:QT.find(x=>x[0]===Q.t)[2]||''};qaShell()}break;
   case 'new-sector':if(W())editRec('sector',null);break;
   case 'edit':if(W())editRec(R.v,r);break;
   case 'log':if(W())logSheet(r);break;
