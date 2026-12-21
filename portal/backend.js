@@ -133,7 +133,14 @@
     };
   }
 
-  const db = { doc, collection: (path) => query(path) };
+  // Latest activity across every record in one collection (for the dashboard feed).
+  async function recentLogs(collection, limit = 15) {
+    const rows = check(await sb.from('logs').select('id,parent_id,data').eq('collection', collection)
+      .order('data->at', { ascending: false }).limit(limit));
+    return rows.map((r) => ({ id: r.id, parent: r.parent_id, ...r.data }));
+  }
+
+  const db = { doc, collection: (path) => query(path), recentLogs };
 
   /* ---------- user ---------- */
   const user = {
@@ -222,7 +229,45 @@
     if (w) w.location.href = data.signedUrl; else location.href = data.signedUrl;
   }
 
-  const namespaces = { db, user, sample, assets };
+  /* ---------- company library (passcode checked by the database) ---------- */
+  const rpcErr = (e) => ({ code: 'error', message: (e && e.message) || String(e) });
+  const library = {
+    async unlocked() { const { data, error } = await sb.rpc('library_unlocked'); if (error) throw rpcErr(error); return !!data; },
+    async unlock(code) { const { data, error } = await sb.rpc('unlock_library', { p_code: code }); if (error) throw rpcErr(error); return !!data; },
+    async lock() { const { error } = await sb.rpc('lock_library'); if (error) throw rpcErr(error); },
+    async setCode(oldCode, newCode) {
+      const { data, error } = await sb.rpc('set_library_code', { p_old: oldCode, p_new: newCode });
+      if (error) throw rpcErr(error); return !!data;
+    },
+    async list() {
+      const { data, error } = await sb.from('library_docs').select('*').order('created_at', { ascending: false });
+      if (error) throw rpcErr(error); return data || [];
+    },
+    async upload(file, meta) {
+      const path = (meta.folder || 'General').replace(/[^\w\- ]+/g, '_') + '/' + cryptoId() + '/' + file.name.replace(/[^\w.\- ]+/g, '_');
+      const up = await sb.storage.from('library').upload(path, file, { contentType: file.type || 'application/octet-stream' });
+      if (up.error) throw rpcErr(up.error);
+      const me = (await ready).session.user.email;
+      const { error } = await sb.from('library_docs').insert({
+        folder: meta.folder || 'General', title: meta.title || file.name, company: meta.company || null, notes: meta.notes || null,
+        file_path: path, file_name: file.name, size_bytes: file.size, content_type: file.type || null, uploaded_by: me
+      });
+      if (error) { await sb.storage.from('library').remove([path]); throw rpcErr(error); }
+    },
+    async update(id, patch) { const { error } = await sb.from('library_docs').update(patch).eq('id', id); if (error) throw rpcErr(error); },
+    async remove(doc) {
+      const s = await sb.storage.from('library').remove([doc.file_path]); if (s.error) throw rpcErr(s.error);
+      const { error } = await sb.from('library_docs').delete().eq('id', doc.id); if (error) throw rpcErr(error);
+    },
+    async open(doc) {
+      const w = window.open('', '_blank');
+      const { data, error } = await sb.storage.from('library').createSignedUrl(doc.file_path, 120);
+      if (error || !data) { if (w) w.close(); throw rpcErr(error || 'Could not open this file.'); }
+      if (w) w.location.href = data.signedUrl; else location.href = data.signedUrl;
+    }
+  };
+
+  const namespaces = { db, user, sample, assets, library };
   window.SavayaBackend = {
     use: async (name) => { await ready; return namespaces[name] || null; },
     openFile,
