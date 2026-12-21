@@ -181,10 +181,11 @@
   async function sample(input, opts = {}) {
     const messages = typeof input === 'string' ? [{ role: 'user', content: input }] : input.map((m) => ({ role: m.role, content: m.content }));
     const tools = (opts.tools || []).map((t) => ({ name: t.name, description: t.description || '', input_schema: t.inputSchema || { type: 'object', properties: {} } }));
-    let sources = [];
+    let sources = [], skipped = [];
     for (let step = 0; step < 12; step++) {
       if (opts.signal && opts.signal.aborted) throw { code: 'aborted', message: 'Stopped' };
-      const r = await callClaude({ messages, tools, tier: opts.modelTier || 'default', webSearch: !!opts.webSearch });
+      const r = await callClaude({ messages, tools, tier: opts.modelTier || 'default', webSearch: !!opts.webSearch, files: opts.files || [] });
+      if (Array.isArray(r.skipped) && r.skipped.length) skipped = r.skipped;
       sources = sources.concat(sourcesOf(r.content));
       if (r.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: r.content }); continue; }
       if (r.stop_reason === 'tool_use' && tools.length) {
@@ -201,7 +202,7 @@
       }
       const text = textOf(r.content);
       if (opts.onText) opts.onText({ text, delta: text });
-      return { text, truncated: r.stop_reason === 'max_tokens', sources };
+      return { text, truncated: r.stop_reason === 'max_tokens', sources, skipped };
     }
     throw { code: 'error', message: 'Claude took too many steps on this question.' };
   }
