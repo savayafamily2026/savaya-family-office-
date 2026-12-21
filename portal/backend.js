@@ -217,6 +217,11 @@
 
   /* ---------- files (private Supabase storage) ---------- */
   const assets = {
+    async download(id) {
+      const { data, error } = await sb.storage.from('documents').download(id);
+      if (error || !data) throw { code: 'error', message: (error && error.message) || 'Could not download the file' };
+      return data;
+    },
     async upload(file) {
       const path = cryptoId() + '/' + file.name.replace(/[^\w.\- ]+/g, '_');
       check(await sb.storage.from('documents').upload(path, file, { contentType: file.type || 'application/octet-stream' }));
@@ -259,6 +264,11 @@
     async remove(doc) {
       const s = await sb.storage.from('library').remove([doc.file_path]); if (s.error) throw rpcErr(s.error);
       const { error } = await sb.from('library_docs').delete().eq('id', doc.id); if (error) throw rpcErr(error);
+    },
+    async download(doc) {
+      const { data, error } = await sb.storage.from('library').download(doc.file_path);
+      if (error || !data) throw rpcErr(error || 'Could not download the file');
+      return data;
     },
     async open(doc) {
       const w = window.open('', '_blank');
