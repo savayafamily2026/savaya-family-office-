@@ -1,0 +1,7 @@
+{
+  "name": "savaya-portal",
+  "private": true,
+  "type": "module",
+  "description": "Savaya Intelligence — team portal for Savaya Capital (static site + one Vercel function)",
+  "engines": { "node": ">=20" }
+}

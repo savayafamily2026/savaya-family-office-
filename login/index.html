@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savaya Capital — Team login</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/portal/icon-180.png">
+<link rel="icon" href="/portal/icon-192.png">
+<meta name="theme-color" content="#0b090c">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b090c;--ink:#f4efe9;--mute:#9d938b;--line:rgba(255,255,255,.2);--paper:#f5f1ec;--on-paper:#121012;--down:#e6735c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Inter Tight',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.glow{position:fixed;inset:-10% -20% 20% 20%;background:radial-gradient(42% 46% at 62% 34%,rgba(201,88,58,.66),rgba(120,48,40,.25) 55%,transparent 72%),radial-gradient(26% 30% at 86% 62%,rgba(160,150,70,.3),transparent 70%);pointer-events:none}
+.arc{position:fixed;right:0;top:0;width:min(78%,760px);height:78%;pointer-events:none}
+main{position:relative;height:100%;max-width:560px;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) max(24px,5vw) max(24px,env(safe-area-inset-bottom))}
+@media(min-width:900px){main{margin-left:max(24px,8vw)}}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:28px;width:auto}
+.top span{font-size:15px}
+h1{font-weight:300;font-size:clamp(40px,8vw,60px);line-height:1.04;letter-spacing:-.02em;margin:auto 0 0}
+.lede{display:flex;gap:14px;margin:24px 0 0;color:#d9d1c9;max-width:40ch}
+.lede svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--ink);fill:none;stroke-width:1.6}
+hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:36px 0 22px}
+.btns{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+button,a.btn{font:inherit;min-height:54px;border-radius:16px;font-weight:500;font-size:15px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.go{background:var(--paper);color:var(--on-paper);border:0;box-shadow:0 -12px 40px rgba(201,88,58,.25)}
+.go svg{width:18px;height:18px}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid #c8d87e;outline-offset:3px}
+#msg{min-height:22px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+#msg.err{color:var(--down)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<svg class="arc" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#c9583a" stop-opacity="0"/><stop offset=".6" stop-color="#e0805a"/><stop offset="1" stop-color="#f0b07a"/></linearGradient></defs><path d="M90 340 C 290 380 470 310 600 190" fill="none" stroke="url(#ag)" stroke-width="1.4"/></svg>
+<main>
+  <div class="top"><img src="/portal/sc-mark.png" alt="Savaya Capital"><span>Savaya Capital</span></div>
+  <h1>Clarity on every deal, conviction we can defend</h1>
+  <p class="lede"><svg viewBox="0 0 18 18"><path d="M5 13L13 5M6 5h7v7"/></svg><span>Deals, fund managers and sectors in one place, with Claude showing where each thesis stands. Savaya team only.</span></p>
+  <hr>
+  <div class="btns">
+    <a class="btn ghost" href="/">Website</a>
+    <button class="go" id="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>Continue with Google</button>
+  </div>
+  <p id="msg" role="status"></p>
+</main>
+<script src="/portal/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+{
+  const CFG = window.SAVAYA_CONFIG, msg = document.getElementById('msg'), btn = document.getElementById('google');
+  const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'err' : ''; };
+  if (new URLSearchParams(location.search).has('denied')) say('That Google account is not on the Savaya team list. Use your Savaya email, or ask an admin to add you.', true);
+  let sb = null;
+  try { sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'pkce' } }); }
+  catch (e) { say('Sign-in is not set up yet.', true); btn.disabled = true; }
+  if (sb) sb.auth.getSession().then(({ data }) => { if (data.session && !location.search.includes('denied')) location.replace(CFG.portalPath); });
+  btn.addEventListener('click', async () => {
+    if (!sb) return;
+    btn.disabled = true; say('Opening Google…');
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: location.origin + CFG.portalPath, queryParams: { hd: CFG.googleDomain, prompt: 'select_account' } }
+    });
+    if (error) { btn.disabled = false; say('Could not open Google sign-in. Try again.', true); }
+  });
+}
+</script>
+</body>
+</html>
