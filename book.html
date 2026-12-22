@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a call · Savaya Capital</title>
+<meta name="description" content="Book a call with Savaya Capital. Times are shown in your own time zone.">
+<link rel="icon" href="/favicon-96x96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--ink2:#3b3833;--mute:#6f6a62;--paper:#f7f6f4;--parch:#ebe6db;--bronze:#8b8474;--line:rgba(10,10,10,.1);--line2:rgba(10,10,10,.2);
+  --display:'Zodiak',Georgia,'Times New Roman',serif;--sans:'Inter',-apple-system,system-ui,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,64px)}
+.top a{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-size:19px;letter-spacing:.01em}
+.top img{width:34px;height:26px;object-fit:contain;filter:invert(1)}
+.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px) clamp(20px,5vw,64px) 80px}
+.intro{position:sticky;top:32px;align-self:start}
+h1{font:300 clamp(40px,5.4vw,66px)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 22px}
+h1 i{font-style:normal;color:var(--bronze)}
+.facts{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--mute)}
+.lede{color:var(--ink2);max-width:42ch;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3vw,36px)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font:400 26px/1.15 var(--display);margin:0}
+.tz{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.tz select{border:1px solid var(--line2);background:var(--paper);border-radius:4px;padding:6px 8px;font-size:14px;max-width:230px;color:var(--ink)}
+.durs{display:flex;gap:6px;margin-bottom:18px}
+.durs button{border:1px solid var(--line2);background:none;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.durs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.weeks{display:grid;gap:18px}
+.wk h3{font:500 12px var(--sans);color:var(--mute);margin:0 0 8px;letter-spacing:.02em}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:10px 4px 9px;text-align:center;cursor:pointer;min-height:64px;line-height:1.2}
+.day b{display:block;font:400 22px/1.1 var(--display)}
+.day small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.day:disabled{background:none;border-color:transparent;color:#b9b4ab;cursor:default}
+.day:disabled small{color:#c9c4bb}
+.day:not(:disabled):hover{border-color:var(--ink)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.day[aria-pressed=true] small{color:#cfc9bf}
+.times{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.times h3{font:400 20px var(--display);margin:0 0 14px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.tl button{border:1px solid var(--line2);background:none;border-radius:4px;padding:11px 10px;cursor:pointer;text-align:start;font-variant-numeric:tabular-nums}
+.tl button:hover{border-color:var(--ink)}
+.tl button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tl small{display:block;font-size:11px;color:var(--bronze);margin-top:2px}
+.tl button[aria-pressed=true] small{color:#d6cfc3}
+form{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.chosen{font:400 20px/1.3 var(--display);margin:0 0 18px}
+.f{margin-bottom:14px}.f label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}.f label span{color:var(--mute);font-weight:400}
+.f input,.f textarea{width:100%;border:1px solid var(--line2);border-radius:4px;background:var(--paper);padding:11px 12px;font-size:16px}
+.f input:focus,.f textarea:focus{border-color:var(--ink);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.go{width:100%;border:0;background:var(--ink);color:var(--paper);border-radius:4px;padding:15px 18px;font-size:16px;font-weight:500;cursor:pointer;margin-top:6px}
+.go:disabled{opacity:.55;cursor:wait}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.err{color:#a3361f;font-size:14px;margin:10px 0 0}
+.msg{padding:28px 0;color:var(--ink2)}
+.done h2{font-size:clamp(30px,4vw,40px);margin-bottom:14px}
+.done p{color:var(--ink2);max-width:52ch}
+.done .when{font:400 22px/1.35 var(--display);color:var(--ink);margin:18px 0}
+.skel{height:64px;border-radius:4px;background:linear-gradient(90deg,var(--parch),#f2eee6,var(--parch));background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.intro{position:static}h1{margin-bottom:16px}}
+@media(max-width:480px){.days{gap:4px}.day b{font-size:19px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/sc-mark.png" alt="">Savaya Capital</a></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Book a call with <i>Savaya Capital</i></h1>
+    <ul class="facts">
+      <li><span>With</span><b id="f-with" style="font-weight:500">Shlok Mehta</b></li>
+      <li><span>Length</span><b id="f-len" style="font-weight:500">30 minutes</b></li>
+      <li><span>Where</span><b style="font-weight:500">Google Meet</b></li>
+    </ul>
+    <p class="lede">Choose a time that suits you. Times are shown in your own time zone, and the invitation with the Meet link arrives by email.</p>
+  </section>
+  <section class="panel" id="app" aria-live="polite">
+    <div class="ph"><h2>Pick a day</h2><label class="tz">Times in <select id="tz" aria-label="Your time zone"></select></label></div>
+    <div class="durs" id="durs" hidden></div>
+    <div id="cal"><div class="weeks"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+    <div id="times"></div>
+    <div id="form"></div>
+  </section>
+</main>
+<script>
+(function(){
+  var API='/api/savaya-book', loaded=Date.now(), $=function(s){return document.querySelector(s)};
+  var S={tz:'',dur:0,durs:[],slots:[],day:'',slot:null,host:'Shlok Mehta'};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  try{S.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){S.tz='UTC'}
+  var zones=[];try{zones=Intl.supportedValuesOf('timeZone')}catch(e){}
+  if(zones.indexOf(S.tz)<0)zones.unshift(S.tz);
+  $('#tz').innerHTML=zones.map(function(z){return '<option'+(z===S.tz?' selected':'')+'>'+esc(z)+'</option>'}).join('');
+  $('#tz').addEventListener('change',function(e){S.tz=e.target.value;S.slot=null;draw()});
+  function f(d,o){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:S.tz},o)).format(new Date(d))}
+  function dayKey(d){return f(d,{year:'numeric',month:'2-digit',day:'2-digit'})}
+  function call(body){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})})}
+  function load(){$('#cal').innerHTML='<div class="weeks"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+    call({action:'slots',duration:S.dur||undefined}).then(function(j){S.host=j.host||S.host;S.slots=j.slots||[];S.dur=j.duration;S.durs=j.durations||[];$('#f-with').textContent=S.host;$('#f-len').textContent=S.dur+' minutes';
+      if(j.unavailable||!S.slots.length){$('#cal').innerHTML='<p class="msg">There are no open times right now. Please <a href="/contact">get in touch</a> and we will find a time with you.</p>';$('#times').innerHTML='';return}
+      if(!S.day||!S.slots.some(function(x){return dayKey(x.s)===S.day}))S.day=dayKey(S.slots[0].s);draw()})
+    .catch(function(e){$('#cal').innerHTML='<p class="msg">Booking is not available right now. Please <a href="/contact">get in touch</a> instead.</p>'})}
+  function draw(){
+    var d=$('#durs');d.hidden=S.durs.length<2;d.innerHTML=S.durs.map(function(n){return '<button type="button" data-dur="'+n+'" aria-pressed="'+(n===S.dur)+'">'+n+' min</button>'}).join('');
+    var byDay={};S.slots.forEach(function(x){var k=dayKey(x.s);(byDay[k]=byDay[k]||[]).push(x)});
+    var iso=function(k){return k.split('/').reverse().join('-')},keys=Object.keys(byDay).sort(function(a,b){return iso(a)<iso(b)?-1:1});if(!byDay[S.day])S.day=keys[0];
+    // Calendar: weeks (Monday first) from today to the last open day, in the visitor's time zone
+    var first=new Date(),last=new Date(S.slots[S.slots.length-1].s);
+    var parts=function(t){var p={};new Intl.DateTimeFormat('en-US',{timeZone:S.tz,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).formatToParts(t).forEach(function(x){p[x.type]=x.value});return p};
+    var p0=parts(first),wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p0.weekday);
+    var cur=Date.UTC(+p0.year,+p0.month-1,+p0.day-wd),endK=dayKey(last),weeks=[],guard=0;
+    while(guard++<8){var w=[];for(var i=0;i<7;i++){var t=new Date(cur+i*864e5);w.push(t)}weeks.push(w);var lastK=w[6].toISOString().slice(0,10);if(lastK>=endK.split('/').reverse().join('-'))break;cur+=7*864e5}
+    var keyOfUtc=function(t){return t.toISOString().slice(8,10)+'/'+t.toISOString().slice(5,7)+'/'+t.toISOString().slice(0,4)};
+    $('#cal').innerHTML='<div class="weeks">'+weeks.map(function(w){
+      return '<div class="wk"><h3>'+esc(new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'long'}).format(w[0]))+'</h3><div class="days">'+w.map(function(t){var k=keyOfUtc(t),n=(byDay[k]||[]).length;
+        return '<button type="button" class="day" data-day="'+k+'"'+(n?'':' disabled')+' aria-pressed="'+(k===S.day)+'" aria-label="'+esc(new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(t))+(n?', '+n+' times':', no times')+'"><small>'+esc(new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short'}).format(t))+'</small><b>'+t.getUTCDate()+'</b></button>'}).join('')+'</div></div>'}).join('')+'</div>';
+    var L=byDay[S.day]||[];
+    $('#times').innerHTML=L.length?'<div class="times"><h3>'+esc(f(L[0].s,{weekday:'long',day:'numeric',month:'long'}))+'</h3><div class="tl">'+L.map(function(x){
+      return '<button type="button" data-s="'+x.s+'" aria-pressed="'+(S.slot&&S.slot.s===x.s)+'">'+esc(f(x.s,{hour:'2-digit',minute:'2-digit',hour12:false}))+(x.w&&x.w.length?'<small>with '+esc(x.w.join(' and '))+' too</small>':'')+'</button>'}).join('')+'</div></div>':'';
+    drawForm()}
+  function drawForm(){var el=$('#form');if(!S.slot){el.innerHTML='';return}
+    var who=[S.host].concat(S.slot.w||[]).join(', ').replace(/, ([^,]*)$/,' and $1');
+    var keep={};['n','e','c','t'].forEach(function(k){var i=document.getElementById('b-'+k);if(i)keep[k]=i.value});
+    el.innerHTML='<form id="bf" novalidate><p class="chosen">'+esc(f(S.slot.s,{weekday:'long',day:'numeric',month:'long'}))+', '+esc(f(S.slot.s,{hour:'2-digit',minute:'2-digit',hour12:false}))+' ('+S.dur+' min) with '+esc(who)+'</p>'
+      +'<div class="two"><div class="f"><label for="b-n">Your name</label><input id="b-n" autocomplete="name" required maxlength="100"></div><div class="f"><label for="b-e">Email</label><input id="b-e" type="email" autocomplete="email" required maxlength="200"></div></div>'
+      +'<div class="f"><label for="b-c">Company or fund <span>optional</span></label><input id="b-c" autocomplete="organization" maxlength="120"></div>'
+      +'<div class="f"><label for="b-t">What would you like to discuss? <span>optional</span></label><textarea id="b-t" rows="3" maxlength="1500"></textarea></div>'
+      +'<div class="hp" aria-hidden="true"><label>Website <input id="b-w" tabindex="-1" autocomplete="off"></label></div>'
+      +'<button class="go" id="b-go">Confirm the call</button><p class="err" id="b-er" role="alert"></p><p class="note">We will email you a calendar invitation with the Google Meet link.</p></form>';
+    Object.keys(keep).forEach(function(k){document.getElementById('b-'+k).value=keep[k]})}
+  document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.dur){S.dur=+b.dataset.dur;S.slot=null;load();return}
+    if(b.dataset.day){S.day=b.dataset.day;S.slot=null;draw();var t=$('#times');if(t&&window.innerWidth<860)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(b.dataset.s){S.slot=S.slots.filter(function(x){return x.s===b.dataset.s})[0];draw();var fm=$('#bf');if(fm){fm.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(function(){$('#b-n').focus({preventScroll:true})},300)}}});
+  document.addEventListener('submit',function(e){e.preventDefault();var go=$('#b-go'),er=$('#b-er');er.textContent='';
+    var n=$('#b-n').value.trim(),em=$('#b-e').value.trim();
+    if(n.length<2){er.textContent='Please give your name.';$('#b-n').focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){er.textContent='Please give a valid email address.';$('#b-e').focus();return}
+    go.disabled=true;go.textContent='Booking…';
+    call({action:'book',start:S.slot.s,duration:S.dur,name:n,email:em,company:$('#b-c').value,topic:$('#b-t').value,website:$('#b-w').value,elapsed:Date.now()-loaded,tz:S.tz})
+    .then(function(j){var who=(j.with||[S.host]).join(', ').replace(/, ([^,]*)$/,' and $1');
+      $('#app').innerHTML='<div class="done"><h2>You are booked.</h2><p class="when">'+esc(f(j.start,{weekday:'long',day:'numeric',month:'long'}))+' at '+esc(f(j.start,{hour:'2-digit',minute:'2-digit',hour12:false}))+'<br><span style="color:var(--mute);font-size:16px">'+esc(S.tz.replace(/_/g,' '))+' time · '+j.duration+' minutes with '+esc(who)+'</span></p><p>The calendar invitation with the Google Meet link is on its way to '+esc(em)+'. If you need to change the time, reply to the invitation.</p><p class="note"><a href="/">Back to savayacapital.com</a></p></div>';
+      $('#app').scrollIntoView({behavior:'smooth',block:'start'})})
+    .catch(function(x){go.disabled=false;go.textContent='Confirm the call';er.textContent=x.message;if(/taken/.test(x.message)){S.slot=null;load()}})});
+  load();
+})();
+</script>
+</body>
+</html>
