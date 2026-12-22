@@ -44,6 +44,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 <p class="ng">Investments</p>
 <button data-r="deals" title="Deals"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 12h18"/></svg><span>Deals</span></button>
 <button data-r="managers" title="Managers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="8" r="2.5"/><path d="M16.5 13.8c2.2 0 3.8 1.3 4.4 3.7"/></svg><span>Managers</span></button>
+<p class="ng">Team</p>
+<button data-r="meetings" title="Meetings"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Meetings</span></button>
+<button data-r="tasks" title="Tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.3 4.6-5"/></svg><span>Tasks</span></button>
+<button data-r="decisions" title="Decisions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12L6 6M12 12l6-6"/><path d="M4 9V5h4M20 9V5h-4"/></svg><span>Decisions</span></button>
 <p class="ng">Research</p>
 <button data-r="library" title="Library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/><path d="M12 14.5v2.5"/></svg><span>Library</span></button>
 <button data-r="ask" title="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/><path d="M8.5 10.5h7"/></svg><span>Ask</span></button>
@@ -360,6 +364,63 @@ ul.nx,ol.feed,ul.mc{list-style:none;margin:0;padding:0}
 .kvx{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;font-size:15px}.kvx dt{color:var(--mute)}.kvx dd{margin:0}
 .fh{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}.fh h3{font-size:18px}
 </style>
+<section id="v-meetings" class="view" hidden><div class="band"><div class="row-h"><h2>Meetings</h2><div class="acts w"><button class="btn" data-act="mt-new">Add notes</button><button class="btn pri" data-act="mt-book">Book a meeting</button></div></div>
+<p class="mute">Your calendar, the notes from each meeting, and the tasks and decisions that came out of them.</p></div>
+<div class="band dgrid" style="padding-top:0">
+<div class="panel c5"><div class="row-h" style="margin-bottom:6px"><h3>Your calendar</h3><span class="mute small" id="cal-who"></span></div><div id="mt-cal"></div></div>
+<div class="panel c7"><div class="row-h" style="margin-bottom:10px"><h3>Meeting notes</h3><span class="mute small" id="mt-n"></span></div><input id="mt-q" type="search" placeholder="Search meetings, people, topics" aria-label="Search meetings"><div id="mt-l"></div></div>
+</div></section>
+<section id="v-tasks" class="view" hidden><div class="band"><div class="row-h"><h2>Tasks</h2><div class="acts w"><button class="btn pri" data-act="tk-new">Add task</button></div></div>
+<p class="mute">Everything the team has agreed to do. Change a status right in the list; open a task to edit it.</p>
+<div id="tk-own" class="act-p"></div><div class="chips" id="tk-ch"></div><input id="tk-q" type="search" placeholder="Search tasks" aria-label="Search tasks"><div id="tk-l"></div></div></section>
+<section id="v-decisions" class="view" hidden><div class="band"><div class="row-h"><h2>Decisions</h2><div class="acts w"><button class="btn pri" data-act="dc-new">Add decision</button></div></div>
+<p class="mute">What we decided, why, and when to look at it again. Most come straight from meeting notes.</p>
+<div class="chips" id="dc-ch"></div><input id="dc-q" type="search" placeholder="Search decisions" aria-label="Search decisions"><div id="dc-l"></div></div></section>
+<style>
+ul.tkl,ul.evl,ul.mtl,ul.dcl,ul.rvl{list-style:none;margin:0;padding:0}
+ul.tkl{container-type:inline-size}
+@container (max-width:720px){.tk{grid-template-columns:auto auto minmax(0,1fr);row-gap:2px;padding:8px 0}.tk-id{display:none}.tk-t{grid-column:1/-1;min-height:0}.tk .tk-s{justify-self:end}}
+.tk{display:grid;grid-template-columns:64px minmax(0,1fr) 80px 70px 168px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.tk-id{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tk-t{background:none;border:0;padding:6px 0;text-align:start;cursor:pointer;color:inherit;min-height:44px}
+.tk-t b{font-weight:500;display:block}.tk-t small{color:var(--mute);font-size:12px;display:block}
+.tk-t:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line3)}
+.tk-d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.tk.od .tk-d{color:var(--down);font-weight:500}
+.pri{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);justify-self:start;white-space:nowrap}
+.pri.Urgent{background:var(--coral);color:#260c06;border-color:transparent}.pri.High{border-color:var(--honey);color:var(--amber)}
+select.tk-s{width:auto;min-width:0;padding:6px 10px;font-size:13px;border-radius:10px;min-height:36px;background:var(--field)}
+select.tk-s[data-v="Done"]{color:var(--up)}select.tk-s[data-v="Waiting On Someone"],select.tk-s[data-v="Blocked"]{color:var(--amber)}select.tk-s[data-v="In Progress"]{border-color:var(--ink2)}
+.tk.done b{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line3)}
+@media(max-width:760px){.tk{grid-template-columns:auto auto minmax(0,1fr);row-gap:4px;padding:8px 0}.tk-id{display:none}.tk-t{grid-column:1/-1;min-height:0}.tk .tk-s{justify-self:end}}
+.ev{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.ev time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.ev b{font-weight:500;display:block}.ev small{display:block;color:var(--mute);font-size:12px}
+.ev.now time{color:var(--up);font-weight:500}
+.ev .acts{flex-wrap:nowrap}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px;border-radius:11px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;color:inherit}
+a.btn.pri{color:var(--on-paper)}
+@media(max-width:520px){.ev{grid-template-columns:70px minmax(0,1fr)}.ev .acts{grid-column:2}}
+.mrow{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;text-align:start;cursor:pointer;color:inherit}
+.mrow:hover{background:var(--hover)}
+.mrow time,.dc time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.mrow b{font-weight:500;display:block}.mrow small{display:block;color:var(--mute);font-size:13px}
+.mrow small.clamp,.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mrow .cnt{font-size:12px;margin-top:4px}
+.dc{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;border-top:1px solid var(--line);padding:12px 0;align-items:start}
+.dc b{font-weight:500;display:block}.dc p{margin:4px 0 0;font-size:14px;color:var(--ink2)}.dc small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.dc small a,.sv{color:var(--ink2)}
+button.sv{background:none;border:0;padding:0;cursor:pointer;font-size:12px;text-decoration:underline;text-decoration-color:var(--line3);text-underline-offset:3px}
+.dc .rv{color:var(--amber)}
+.mh{padding-bottom:10px}.mh h2{margin:6px 0 12px}
+.mh .chips{margin:0 0 14px}
+.rv-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:12px 0;align-items:start}
+.rv-row input[type=checkbox]{width:20px;height:20px;margin-top:10px;accent-color:var(--ink)}
+.rv-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.rv-f select,.rv-f input{padding:8px 10px;font-size:14px}
+@media(max-width:600px){.rv-f{grid-template-columns:1fr 1fr}}
+.rv-row.off>div{opacity:.45}
+.callout{border:1px solid var(--line2);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--ink2);margin:10px 0}
+</style>
 <section id="v-library" class="view" hidden><div class="band"><div class="row-h"><h2>Library</h2><div class="acts" id="lib-acts"></div></div>
 <p class="mute">Company overview documents: decks, memos, legal and structure, financials, reports. Locked behind a passcode on top of your sign-in. Unlocking lasts 8 hours.</p>
 <div id="lib"></div></div></section>
@@ -545,7 +606,7 @@ const DDO=`== OUTPUT AT THE END OF EACH CATEGORY ==
 4. Data request list: documents to ask the company for`;
 const SYS=`You support the investment team at Savaya Capital, a family office that writes direct cheques into private companies (often SAFEs, SPVs and secondaries) and evaluates fund managers and fund-of-funds. Your role is to help the team see where they stand in their own thesis and build better-founded conviction. You never make or recommend the decision to invest or pass: you surface evidence, gaps, counter-arguments and the next questions. Distinguish what the team's records say from your own general knowledge, and say when something is missing, stale or unverifiable. Be specific and concise, in plain English.`;
 
-const S={act:{state:'idle',rows:[],f:'all',who:'',err:''},alM:'sector',hoM:'known',valRun:null,tlM:'q',entF:'',pipeM:'n',heatM:'$',mv:'map',feed:[],stageF:'',isAdmin:false,lib:{state:'unknown',docs:[],q:'',folder:'All',msg:'',err:''},deals:[],managers:[],sectors:[],ok:{},slow:false,err:'',logs:[],logKey:'',names:{},me:null,canWrite:true,chat:[],chatBusy:false,busy:{},dealF:'live',onSave:null,sheetAct:{},mat:null};
+const S={act:{state:'idle',rows:[],f:'all',who:'',err:''},tasks:[],meetings:[],decisions:[],tk:{f:'open',own:'',q:''},dc:{f:'all',q:''},mt:{q:''},cal:{state:'idle',events:[],email:'',err:''},meInfo:null,alM:'sector',hoM:'known',valRun:null,tlM:'q',entF:'',pipeM:'n',heatM:'$',mv:'map',feed:[],stageF:'',isAdmin:false,lib:{state:'unknown',docs:[],q:'',folder:'All',msg:'',err:''},deals:[],managers:[],sectors:[],ok:{},slow:false,err:'',logs:[],logKey:'',names:{},me:null,canWrite:true,chat:[],chatBusy:false,busy:{},dealF:'live',onSave:null,sheetAct:{},mat:null};
 let lib=null,feedT=null,db=null,user=null,ai=null,assets=null,dict=null,unLog=null,dTarget=null,R={v:'home',id:null},tt=null;
 const C=window.SavayaBackend;
 const use=n=>C?.use?C.use(n).catch(()=>null):Promise.resolve(null);
@@ -578,7 +639,9 @@ function clean(r){const{ai:x,docs,createdAt,by,ddQ,...o}=r;return{...o,lastUpdat
 use('db').then(d=>{db=d;if(!d){S.err='nodb';render();return}
   const t=setTimeout(()=>{S.slow=true;render()},10000);
   for(const c of['deals','managers','sectors'])d.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>({id:x.id,...x.data()}));if(c!=='sectors')loadFeed();if(!s.metadata.fromCache){S.ok[c]=1;if(S.ok.deals&&S.ok.managers&&S.ok.sectors){clearTimeout(t);S.slow=false}}render()},e=>{clearTimeout(t);S.err=e?.code||'error';render()});
+  for(const c of['tasks','meetings','decisions'])d.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>({id:x.id,...x.data()}));S.ok[c]=1;render()},()=>{S.ok[c]=1;render()});
   if(R.id)watchLog();render()});
+use('calendar').then(c=>{calendar=c;if(c)calReturn();if(R.v==='meetings'&&!R.id)calLoad()});
 use('user').then(async u=>{user=u;if(!u)return;try{S.me=await u.id()}catch(e){}u.me().then(fillMe,()=>{});try{S.isAdmin=!!(await u.isOwner());if(S.isAdmin&&location.hash==='#activity')route();else render()}catch(e){}try{if(await u.can('data.write')===false){S.canWrite=false;render()}}catch(e){}});
 use('sample').then(s=>{ai=s});
 use('assets').then(a=>{assets=a;render()});
@@ -588,7 +651,7 @@ function loadFeed(){clearTimeout(feedT);feedT=setTimeout(async()=>{if(!db?.recen
 use('dictation').then(d=>{dict=d;if(!d)return;document.body.classList.add('can-dict');
   d.onFinal(({text})=>{if(dTarget){dTarget.value+=(dTarget.value&&!/\s$/.test(dTarget.value)?' ':'')+text}});
   d.onState(({state})=>document.body.classList.toggle('listening',state==='listening'))});
-function watchLog(){if(!db||!R.id||R.v==='sector')return;const key=R.v+'s/'+R.id+'/log';if(S.logKey===key)return;stopLog();S.logKey=key;
+function watchLog(){if(!db||!R.id||R.v==='sector'||R.v==='meeting')return;const key=R.v+'s/'+R.id+'/log';if(S.logKey===key)return;stopLog();S.logKey=key;
   unLog=db.collection(key).orderBy('at','desc').limit(200).onSnapshot(s=>{S.logs=s.docs.map(x=>({id:x.id,...x.data()}));loadNames(S.logs.map(l=>l.by));render()},()=>{})}
 function stopLog(){if(unLog)unLog();unLog=null;S.logKey='';S.logs=[]}
 async function loadNames(ids){if(!user?.profiles)return;const need=[...new Set(ids.filter(i=>i&&!(i in S.names)))];if(!need.length)return;need.forEach(i=>S.names[i]='');try{const p=await user.profiles(need);for(const i of need)S.names[i]=p?.[i]?.name||'';render()}catch(e){}}
@@ -596,10 +659,11 @@ async function save(ref,obj){try{await ref.update({...obj,updatedAt:Date.now()})
 const addLog=o=>db.collection(R.v+'s/'+R.id+'/log').add({at:Date.now(),by:S.me,...o});
 
 /* ---------- routing ---------- */
-function route(){const h=location.hash.slice(1)||'home';const m=h.match(/^(deal|manager|sector)-([a-z0-9-]+)$/);
-  R=m?{v:m[1],id:m[2]}:{v:['home','deals','managers','sectors','library','ask','activity'].includes(h)&&(h!=='activity'||S.isAdmin)?h:'home',id:null};
+function route(){const h=location.hash.slice(1)||'home';const m=h.match(/^(deal|manager|sector|meeting)-([a-z0-9-]+)$/);
+  R=m?{v:m[1],id:m[2]}:{v:['home','deals','managers','sectors','meetings','tasks','decisions','library','ask','activity'].includes(h)&&(h!=='activity'||S.isAdmin)?h:'home',id:null};
   if(R.v==='library'&&!R.id&&lib&&['unknown','error'].includes(S.lib.state))libCheck();
   if(R.v==='activity'&&!R.id&&S.act.state!=='loading')actLoad();
+  if(R.v==='meetings'&&!R.id&&calendar&&['idle','error'].includes(S.cal.state))calLoad();
   for(const s of document.querySelectorAll('.view'))s.hidden=true;
   document.getElementById(R.id?'v-detail':'v-'+R.v).hidden=false;
   const tab=R.id?R.v+'s':R.v;for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',String(b.dataset.r===tab));
@@ -620,7 +684,7 @@ function status(){const el=$('#status');let t='';
 function render(){status();document.body.classList.toggle('ro',!S.canWrite);$('#nav-act').hidden=$('#ng-admin').hidden=!S.isAdmin;crumbs();
   const secs=[...new Set([...S.sectors.map(s=>s.name),...S.deals.map(d=>d.sector),...S.managers.map(m=>m.sector)].filter(Boolean))];
   $('#dl-sec').innerHTML=secs.map(s=>`<option value="${esc(s)}">`).join('');$('#dl-ent').innerHTML=[...new Set(S.deals.map(d=>d.owner&&entOf(d)).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('');
-  try{if(R.id)rDetail();else({home:rHome,deals:rDeals,managers:rMgrs,sectors:rSecs,library:rLib,ask:renderChat,activity:rAct})[R.v]()}catch(e){console.error(e);const st=$('#status');st.textContent='Part of this page could not be drawn: '+(e?.message||e)+'. Send this message to your admin.';st.hidden=false}}
+  try{if(R.id)rDetail();else({home:rHome,deals:rDeals,managers:rMgrs,sectors:rSecs,meetings:rMeetings,tasks:rTasks,decisions:rDec,library:rLib,ask:renderChat,activity:rAct})[R.v]()}catch(e){console.error(e);const st=$('#status');st.textContent='Part of this page could not be drawn: '+(e?.message||e)+'. Send this message to your admin.';st.hidden=false}}
 
 function dealRow(d){const idx=STAGES.indexOf(d.stage);const A=d.assumptions||[];const un=A.filter(a=>a.status==='untested').length;
   return `<button class="brow" data-go="deal-${esc(d.id)}"><span class="bn"><b>${esc(d.name)}${scoreChip(d)}</b><small>${esc([d.sector,d.vehicle,money(d.amount,d.currency)].filter(Boolean).join(' · '))}</small>${d.nextStep?`<small>Next: ${esc(d.nextStep)}</small>`:''}</span>
@@ -826,7 +890,7 @@ function renderTC(tc){const r=tc.r||{};return `<div class="tc"><p>${r.stage?`<sp
   <p class="mute small" style="margin-top:12px">Thesis check by Claude, ${ft(tc.at)}. A reading of our own records, not a recommendation.</p></div>`}
 function thesisPairs(t,pairs,empty){const h=pairs.filter(([k])=>t?.[k]).map(([k,l])=>`<h4>${l}</h4><p class="pre">${esc(t[k])}</p>`).join('');return h||`<p class="mute">${empty}</p>`}
 function rDetail(){const r=cur();if(!r){$('#detail').innerHTML=`<div class="band"><p class="mute">${S.ok[R.v+'s']?'This record no longer exists.':'Loading…'}</p><a href="#home">Back to home</a></div>`;return}
-  $('#detail').innerHTML=R.v==='deal'?rDeal(r):R.v==='manager'?rMgr(r):rSec(r)}
+  $('#detail').innerHTML=R.v==='deal'?rDeal(r):R.v==='manager'?rMgr(r):R.v==='meeting'?rMeet(r):rSec(r)}
 function rDeal(d){const idx=STAGES.indexOf(d.stage),A=d.assumptions||[],cnt=s=>A.filter(a=>a.status===s).length,tc=d.ai?.thesisCheck;
   const step=d.stage==='Passed'?'<p><span class="chip">Passed</span></p>':`<div class="stepper">${STAGES.map((s,i)=>`<span class="${i<idx?'p':i===idx?'c':''}">${esc(s)}</span>`).join('')}</div>`;
   const pc=S.logs.filter(l=>l.kind==='conviction'&&l.conviction).map(l=>l.conviction);
@@ -1021,12 +1085,259 @@ function actDay(at){const d=new Date(at),t=new Date();const y=new Date(t);y.setD
   return d.toDateString()===t.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()===t.getFullYear()?undefined:'numeric'})}
 function actWhen(at){const m=(Date.now()-new Date(at))/60000;return m<2?'just now':m<60?Math.round(m)+' min ago':actDay(at)+', '+new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
 
+/* ---------- team: meetings, tasks, decisions ---------- */
+const OWN=['Shlok','Krishna','Vikram','Shared','Unassigned'],PRI=['Urgent','High','Medium','Low'],TST=['Not Started','In Progress','Waiting On Someone','Blocked','Done','Cancelled'],
+  TCAT=['Deal Sourcing','Due Diligence','Portfolio','Strategy','Operations','Compliance & Legal','Finance','Admin'];
+const isOpen=t=>!['Done','Cancelled'].includes(t.status);
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dOf=s=>s?new Date(String(s).slice(0,10)+'T00:00'):null;
+const overdue=t=>isOpen(t)&&!!t.due&&dOf(t.due)<today0();
+const sday=s=>{const d=dOf(s);if(!d||isNaN(d))return '';return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})};
+const lday=s=>{const d=dOf(s);return d&&!isNaN(d)?d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''};
+const mon=s=>{const d=dOf(s);return d&&!isNaN(d)?d.toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'No date'};
+const meName=()=>(S.meInfo?.name||'').split(/\s+/)[0]||'';
+const tkSort=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||PRI.indexOf(a.priority)-PRI.indexOf(b.priority)||String(a.sid).localeCompare(String(b.sid));
+function nextSid(extra=0){const n=Math.max(0,...S.tasks.map(t=>+String(t.sid||'').replace(/\D/g,'')||0))+1+extra;return 'SV-'+String(n).padStart(4,'0')}
+function nextDc(extra=0){const n=Math.max(0,...S.decisions.map(d=>+String(d.id).replace(/\D/g,'')||0))+1+extra;return 'dc-'+String(n).padStart(4,'0')}
+function newMid(date){const b='mt-'+String(date||isoDay(new Date())).replace(/-/g,'');let n=1;while(S.meetings.some(m=>m.id===b+'-'+n))n++;return b+'-'+n}
+const mtOf=id=>S.meetings.find(m=>m.id===id);
+const opt=(L,v)=>L.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+const mtOpts=v=>'<option value="">None</option>'+[...S.meetings].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,80).map(m=>`<option value="${esc(m.id)}"${m.id===v?' selected':''}>${esc(sday(m.date)+' · '+m.title)}</option>`).join('');
+async function tSave(col,id,data,isNew){try{if(isNew)await db.doc(col+'/'+id).set({...data,createdAt:Date.now(),updatedAt:Date.now()});else await db.doc(col+'/'+id).update({...data,updatedAt:Date.now()});return true}catch(e){toast(errMsg(e));return false}}
+
+/* tasks */
+function tkRow(t,showMeet=true){const m=showMeet&&mtOf(t.meeting);
+  return `<li class="tk${overdue(t)?' od':''}${isOpen(t)?'':' done'}"><span class="tk-id">${esc(t.sid)}</span><button class="tk-t" data-act="tk-edit" data-k="${esc(t.id)}"><b>${esc(t.title)}</b><small>${esc([t.owner,t.category,m&&('From '+sday(m.date)+' '+m.title.replace(/\s*\(.*?\)\s*/g,' ').trim())].filter(Boolean).join(' · '))}</small></button>
+  <span class="tk-d">${t.due?(overdue(t)?'Due ':'')+esc(sday(t.due)):'No date'}</span>${t.priority?`<span class="pri ${esc(t.priority)}">${esc(t.priority)}</span>`:'<span></span>'}
+  <select class="tk-s" data-tk="${esc(t.id)}" data-v="${esc(t.status)}" aria-label="Status of ${esc(t.sid)}"${S.canWrite?'':' disabled'}>${opt(TST,t.status)}</select></li>`}
+function rTasks(){const T=S.tasks,K=S.tk,el=$('#tk-l');if(!el)return;
+  if(!S.ok.tasks&&!T.length){el.innerHTML='<p class="mute">Loading…</p>';return}
+  const owners=[...OWN.filter(o=>T.some(t=>t.owner===o)),...new Set(T.map(t=>t.owner).filter(o=>o&&!OWN.includes(o)))];
+  $('#tk-own').innerHTML=owners.map(o=>{const m=T.filter(t=>t.owner===o&&isOpen(t)),od=m.filter(overdue).length;
+    return `<button data-act="tk-own" data-k="${esc(o)}" aria-pressed="${K.own===o}"><b>${esc(o)}${o===meName()?' (you)':''}</b><small>${pl(m.length,'open task')}${od?` · <span class="w">${od} overdue</span>`:''}</small></button>`}).join('');
+  const wk=new Date(today0().getTime()+7*864e5),base=K.own?T.filter(t=>t.owner===K.own):T;
+  const F={open:isOpen,overdue,week:t=>isOpen(t)&&t.due&&dOf(t.due)>=today0()&&dOf(t.due)<wk,waiting:t=>['Waiting On Someone','Blocked'].includes(t.status),done:t=>!isOpen(t)};
+  const N=k=>base.filter(F[k]).length;
+  $('#tk-ch').innerHTML=[['open','Open'],['overdue','Overdue'],['week','Due this week'],['waiting','Waiting or blocked'],['done','Done']].map(([k,l])=>`<button class="chip" data-act="tk-f" data-k="${k}" aria-pressed="${K.f===k}">${l} <span class="mute small" style="margin-inline-start:6px">${N(k)}</span></button>`).join('')+(K.own?`<button class="chip" data-act="tk-own" data-k="">Everyone</button>`:'');
+  let V=base.filter(F[K.f]||isOpen);const q=K.q.trim().toLowerCase();if(q)V=V.filter(t=>[t.sid,t.title,t.description,t.notes,t.category,t.owner].join(' ').toLowerCase().includes(q));
+  if(!T.length){el.innerHTML=`<div class="empty"><p>No tasks yet.</p><p class="mute small">Run tracker-import.sql in Supabase to bring in the Master Tracker, or add a task.</p></div>`;return}
+  if(!V.length){el.innerHTML='<p class="mute" style="margin-top:16px">Nothing here.</p>';return}
+  let G;if(K.f==='done')G=[['Recently finished',V.sort((a,b)=>(b.completed||b.updated||'').localeCompare(a.completed||a.updated||''))]];
+  else{V.sort(tkSort);G=[['Overdue',V.filter(overdue)],['Due this week',V.filter(t=>!overdue(t)&&t.due&&dOf(t.due)<wk)],['Later',V.filter(t=>t.due&&dOf(t.due)>=wk)],['No due date',V.filter(t=>!t.due)]]}
+  const cap=q?999:25;el.innerHTML=G.filter(g=>g[1].length).map(([h,L])=>{const all=K.all===h;return `<div class="fh"><h3>${h}</h3><span class="mute small">${L.length}</span></div><ul class="tkl">${(all?L:L.slice(0,cap)).map(t=>tkRow(t)).join('')}</ul>${!all&&L.length>cap?`<button class="btn sm" data-act="tk-all" data-k="${esc(h)}" style="margin:4px 0 18px">Show all ${L.length}</button>`:''}`}).join('')}
+function tkSheet(id,pre={}){const t=id?S.tasks.find(x=>x.id===id):null,v=t||{owner:pre.owner||meName()||'Unassigned',priority:'Medium',status:'Not Started',meeting:pre.meeting||'',category:''};
+  sheet(t?t.sid+': edit task':'New task',`<form id="sf">
+  <div class="fld"><label for="tk-ti">Task</label><input id="tk-ti" required value="${esc(v.title||'')}" placeholder="Start with a verb: Send, Call, Draft…"></div>
+  <div class="fld"><label for="tk-de">Details</label><textarea id="tk-de" rows="3">${esc(v.description||'')}</textarea></div>
+  <div class="grid3" style="gap:10px"><div class="fld"><label for="tk-ow">Owner</label><select id="tk-ow">${opt([...new Set([...OWN,v.owner].filter(Boolean))],v.owner)}</select></div>
+  <div class="fld"><label for="tk-pr">Priority</label><select id="tk-pr">${opt(PRI,v.priority)}</select></div>
+  <div class="fld"><label for="tk-st">Status</label><select id="tk-st">${opt(TST,v.status)}</select></div>
+  <div class="fld"><label for="tk-du">Due</label><input id="tk-du" type="date" value="${esc(v.due||'')}"></div>
+  <div class="fld"><label for="tk-ca">Category</label><select id="tk-ca"><option value=""></option>${opt([...new Set([...TCAT,v.category].filter(Boolean))],v.category)}</select></div>
+  <div class="fld"><label for="tk-bl">Blocked by</label><input id="tk-bl" value="${esc(v.blockedBy||'')}" placeholder="e.g. SV-0012"></div></div>
+  <div class="fld"><label for="tk-mt">From meeting</label><select id="tk-mt">${mtOpts(v.meeting)}</select></div>
+  <div class="fld"><label for="tk-no">Notes</label><textarea id="tk-no" rows="4">${esc(v.notes||'')}</textarea></div>
+  ${t?`<p class="mute small">Created ${esc(sday(t.created)||'—')}${t.updated?' · last updated '+esc(sday(t.updated)):''}${t.updatedBy?' by '+esc(t.updatedBy):''}${t.sourceLink?` · <a href="${esc(t.sourceLink)}" target="_blank" rel="noopener">source notes</a>`:''}</p>`:''}
+  <div class="sfoot">${t&&S.isAdmin?'<button type="button" class="btn danger" data-act="tk-del" style="margin-inline-end:auto">Delete</button>':''}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">${t?'Save':'Add task'}</button></div></form>`);
+  S.sheetAct.del=async()=>{if(!confirm('Delete '+t.sid+'? This cannot be undone. Setting it to Cancelled keeps the record.'))return;try{await db.doc('tasks/'+t.id).delete();closeSheet();toast('Deleted '+t.sid+'.')}catch(e){toast(errMsg(e))}};
+  S.onSave=async()=>{const st=$('#tk-st').value,was=t?.status,d={title:$('#tk-ti').value.trim(),description:$('#tk-de').value.trim(),owner:$('#tk-ow').value,priority:$('#tk-pr').value,status:st,due:$('#tk-du').value,category:$('#tk-ca').value,blockedBy:$('#tk-bl').value.trim(),meeting:$('#tk-mt').value,notes:$('#tk-no').value.trim(),updated:isoDay(new Date()),updatedBy:meName()};
+    if(!d.title)return;if(st==='Done'&&was!=='Done')d.completed=isoDay(new Date());if(st!=='Done'&&was==='Done')d.completed='';
+    if(t){if(await tSave('tasks',t.id,d)){closeSheet();toast('Saved '+t.sid+'.')}return}
+    const sid=nextSid(),m=mtOf(d.meeting);if(await tSave('tasks',sid.toLowerCase(),{...d,sid,created:isoDay(new Date()),source:m?'Meeting':'Manual',sourceLink:m?.notesLink||''},true)){closeSheet();toast('Added '+sid+'.')}}}
+document.addEventListener('change',async e=>{const s=e.target.closest('select[data-tk]');if(!s)return;const t=S.tasks.find(x=>x.id===s.dataset.tk);if(!t)return;
+  const st=s.value,d={status:st,updated:isoDay(new Date()),updatedBy:meName()};if(st==='Done'&&t.status!=='Done')d.completed=isoDay(new Date());if(st!=='Done'&&t.status==='Done')d.completed='';
+  s.dataset.v=st;if(await tSave('tasks',t.id,d))toast(t.sid+': '+st+'.')});
+
+/* decisions */
+function dcRow(d,showMeet=true){const m=showMeet&&mtOf(d.meeting),rv=d.revisit&&dOf(d.revisit)<=today0();
+  return `<li class="dc"><time>${esc(sday(d.date))}</time><div><b>${esc(d.decision)}</b>${d.why?`<p>${esc(d.why)}</p>`:''}<small>${[d.by&&esc(d.by),m&&`<a href="#meeting-${esc(m.id)}">${esc(m.title)}</a>`,(d.tasks||[]).map(x=>{const t=S.tasks.find(y=>y.sid===x);return t?`<button class="sv" data-act="tk-edit" data-k="${esc(t.id)}" title="${esc(t.title)}">${esc(x)}</button>`:esc(x)}).join(' '),d.revisit&&`<span class="${rv?'rv':''}">Revisit ${esc(sday(d.revisit))}</span>`].filter(Boolean).join(' · ')}</small></div>
+  ${S.canWrite?`<button class="ic w" data-act="dc-edit" data-k="${esc(d.id)}" aria-label="Edit decision">Edit</button>`:''}</li>`}
+function rDec(){const D=S.decisions,K=S.dc,el=$('#dc-l');if(!el)return;
+  if(!S.ok.decisions&&!D.length){el.innerHTML='<p class="mute">Loading…</p>';return}
+  const rvd=d=>d.revisit&&dOf(d.revisit)<=today0(),m30=isoDay(new Date(Date.now()-30*864e5));
+  $('#dc-ch').innerHTML=[['all','All',D.length],['recent','Last 30 days',D.filter(d=>(d.date||'')>=m30).length],['revisit','Due for a revisit',D.filter(rvd).length]].map(([k,l,n])=>`<button class="chip" data-act="dc-f" data-k="${k}" aria-pressed="${K.f===k}">${l} <span class="mute small" style="margin-inline-start:6px">${n}</span></button>`).join('');
+  let V=K.f==='revisit'?D.filter(rvd):K.f==='recent'?D.filter(d=>(d.date||'')>=m30):D;const q=K.q.trim().toLowerCase();
+  if(q)V=V.filter(d=>[d.decision,d.why,d.by,(d.tasks||[]).join(' '),mtOf(d.meeting)?.title].join(' ').toLowerCase().includes(q));
+  if(!D.length){el.innerHTML=`<div class="empty"><p>No decisions yet.</p><p class="mute small">Run tracker-import.sql in Supabase to bring in the Master Tracker's decision log.</p></div>`;return}
+  if(!V.length){el.innerHTML='<p class="mute" style="margin-top:16px">Nothing here.</p>';return}
+  V=[...V].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||String(b.id).localeCompare(String(a.id)));const G=[];for(const d of V){const k=mon(d.date);let g=G.find(x=>x[0]===k);if(!g)G.push(g=[k,[]]);g[1].push(d)}
+  el.innerHTML=G.map(([h,L])=>`<div class="fh"><h3>${esc(h)}</h3><span class="mute small">${L.length}</span></div><ul class="dcl">${L.map(d=>dcRow(d)).join('')}</ul>`).join('')}
+function dcSheet(id,pre={}){const d=id?S.decisions.find(x=>x.id===id):null,v=d||{date:isoDay(new Date()),by:'All three',meeting:pre.meeting||'',tasks:[]};
+  sheet(d?'Edit decision':'New decision',`<form id="sf">
+  <div class="fld"><label for="dc-de">Decision</label><textarea id="dc-de" rows="3" required>${esc(v.decision||'')}</textarea></div>
+  <div class="fld"><label for="dc-wh">Why</label><textarea id="dc-wh" rows="3">${esc(v.why||'')}</textarea></div>
+  <div class="grid3" style="gap:10px"><div class="fld"><label for="dc-da">Date</label><input id="dc-da" type="date" value="${esc(v.date||'')}"></div>
+  <div class="fld"><label for="dc-by">Decided by</label><input id="dc-by" list="dl-by" value="${esc(v.by||'')}"><datalist id="dl-by"><option value="All three">${OWN.slice(0,3).map(o=>`<option value="${o}">`).join('')}</datalist></div>
+  <div class="fld"><label for="dc-rv">Revisit on</label><input id="dc-rv" type="date" value="${esc(v.revisit||'')}"></div></div>
+  <div class="fld"><label for="dc-tk">Related tasks</label><input id="dc-tk" value="${esc((v.tasks||[]).join(', '))}" placeholder="SV-0004, SV-0010"></div>
+  <div class="fld"><label for="dc-mt">From meeting</label><select id="dc-mt">${mtOpts(v.meeting)}</select></div>
+  <div class="sfoot">${d&&S.isAdmin?'<button type="button" class="btn danger" data-act="tk-del" style="margin-inline-end:auto">Delete</button>':''}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">${d?'Save':'Add decision'}</button></div></form>`);
+  S.sheetAct.del=async()=>{if(!confirm('Delete this decision? This cannot be undone.'))return;try{await db.doc('decisions/'+d.id).delete();closeSheet();toast('Deleted.')}catch(e){toast(errMsg(e))}};
+  S.onSave=async()=>{const x={decision:$('#dc-de').value.trim(),why:$('#dc-wh').value.trim(),date:$('#dc-da').value,by:$('#dc-by').value.trim(),revisit:$('#dc-rv').value,tasks:($('#dc-tk').value.toUpperCase().match(/SV-\d{4}/g)||[]),meeting:$('#dc-mt').value};
+    if(!x.decision)return;if(await tSave('decisions',d?d.id:nextDc(),x,!d)){closeSheet();toast(d?'Saved.':'Decision added.')}}}
+
+/* meetings: notes log */
+function rMeetings(){const M=S.meetings,el=$('#mt-l');if(!el)return;rCal();
+  if(!S.ok.meetings&&!M.length){el.innerHTML='<p class="mute">Loading…</p>';return}
+  $('#mt-n').textContent=M.length?pl(M.length,'meeting'):'';
+  const q=S.mt.q.trim().toLowerCase();let V=[...M].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||String(b.id).localeCompare(String(a.id)));
+  if(q)V=V.filter(m=>[m.title,m.summary,(m.attendees||[]).join(' '),m.notes].join(' ').toLowerCase().includes(q));
+  if(!M.length){el.innerHTML=`<div class="empty"><p>No meeting notes yet.</p><p class="mute small">Run tracker-import.sql in Supabase to bring in the Meetings Log, or add notes from a meeting.</p></div>`;return}
+  if(!V.length){el.innerHTML='<p class="mute" style="margin-top:16px">No meetings match.</p>';return}
+  const lim=q?200:(S.mt.n||25),G=[];for(const m of V.slice(0,lim)){const k=mon(m.date);let g=G.find(x=>x[0]===k);if(!g)G.push(g=[k,[]]);g[1].push(m)}
+  el.innerHTML=G.map(([h,L])=>`<div class="fh"><h3>${esc(h)}</h3></div><ul class="mtl">${L.map(m=>{const nt=S.tasks.filter(t=>t.meeting===m.id).length,nd=S.decisions.filter(d=>d.meeting===m.id).length,up=m.date&&dOf(m.date)>=today0()&&!m.summary;
+    return `<li><button class="mrow" data-go="meeting-${esc(m.id)}"><time>${esc(sday(m.date))}</time><div><b>${esc(m.title)}</b>${m.summary?`<small class="clamp">${esc(m.summary)}</small>`:`<small>${up?'Coming up':'No notes yet'}</small>`}<small class="cnt">${esc([nt&&pl(nt,'task'),nd&&pl(nd,'decision'),(m.attendees||[]).slice(0,4).join(', ')].filter(Boolean).join(' · '))}</small></div></button></li>`}).join('')}</ul>`).join('')+(V.length>lim&&!q?`<button class="btn sm" data-act="mt-more" style="margin-top:12px">Show older meetings</button>`:'')}
+function rMeet(m){const T=S.tasks.filter(t=>t.meeting===m.id).sort(tkSort),D=S.decisions.filter(d=>d.meeting===m.id),deals=(m.deals||[]).map(id=>S.deals.find(d=>d.id===id)).filter(Boolean),mgrs=(m.managers||[]).map(id=>S.managers.find(d=>d.id===id)).filter(Boolean);
+  const words=m.notes?m.notes.split(/\s+/).length:0;
+  return `<div class="band mh"><div class="dtop"><a class="circ" href="#meetings" aria-label="Back to meetings">‹</a><span></span>${S.canWrite?'<button class="circ" data-act="mt-edit" aria-label="Edit meeting">✎</button>':'<span></span>'}</div>
+  <p class="mute">${esc(lday(m.date))}${m.time?' · '+esc(m.time):''}</p><h2>${esc(m.title)}</h2>
+  ${(m.attendees||[]).length?`<div class="chips">${m.attendees.map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>`:''}
+  <div class="acts">${S.canWrite?`<button class="btn pri" data-act="mt-proc">${m.summary?'Process notes again':'Process notes with Claude'}</button>`:''}${m.notesLink?`<a class="btn" href="${esc(m.notesLink)}" target="_blank" rel="noopener">Meeting notes doc</a>`:''}${m.meet&&m.date&&dOf(m.date)>=today0()?`<a class="btn" href="${esc(m.meet)}" target="_blank" rel="noopener">Join</a>`:''}${m.eventLink?`<a class="btn" href="${esc(m.eventLink)}" target="_blank" rel="noopener">Calendar event</a>`:''}</div></div>
+  <div class="band dgrid" style="padding-top:8px">
+  <div class="panel c12"><h3>Summary</h3>${m.summary?`<p class="pre" style="margin-top:10px;max-width:80ch;color:var(--ink2)">${esc(m.summary)}</p>`:'<p class="mute" style="margin-top:8px">No summary yet. Process the notes with Claude, or edit the meeting to write one.</p>'}
+  ${m.unclear?`<div class="callout"><b>Check this:</b> ${esc(m.unclear)}</div>`:''}
+  ${deals.length||mgrs.length?`<div class="chips">${deals.map(d=>`<button class="chip" data-go="deal-${esc(d.id)}">${esc(d.name)}</button>`).join('')}${mgrs.map(d=>`<button class="chip" data-go="manager-${esc(d.id)}">${esc(d.name)}</button>`).join('')}</div>`:''}</div>
+  <div class="panel c7"><div class="row-h"><h3>Tasks from this meeting</h3>${S.canWrite?`<button class="btn sm" data-act="tk-new" data-k="${esc(m.id)}">Add task</button>`:''}</div>${T.length?`<ul class="tkl">${T.map(t=>tkRow(t,false)).join('')}</ul>`:`<p class="mute">${m.actionsText&&!/^none/i.test(m.actionsText)?esc(m.actionsText):'None yet.'}</p>`}</div>
+  <div class="panel c5"><div class="row-h"><h3>Decisions</h3>${S.canWrite?`<button class="btn sm" data-act="dc-new" data-k="${esc(m.id)}">Add</button>`:''}</div>${D.length?`<ul class="dcl">${D.map(d=>dcRow(d,false)).join('')}</ul>`:`<p class="mute">${m.decisionsText&&!/^none/i.test(m.decisionsText)?esc(m.decisionsText):'None recorded.'}</p>`}</div>
+  ${m.notes?`<div class="panel c12"><details><summary style="cursor:pointer;min-height:32px">Notes and transcript <span class="mute small">${words.toLocaleString()} words</span></summary><p class="pre small" style="margin-top:12px;color:var(--ink2)">${esc(m.notes)}</p></details></div>`:''}
+  </div>`}
+function mtSheet(m){const v=m||{date:isoDay(new Date()),attendees:[]};
+  sheet(m?'Edit meeting':'Add meeting notes',`<form id="sf">
+  <div class="fld"><label for="mt-ti">Meeting</label><input id="mt-ti" required value="${esc(v.title||'')}" placeholder="Savaya daily check-in"></div>
+  <div class="grid2" style="gap:10px"><div class="fld"><label for="mt-da">Date</label><input id="mt-da" type="date" value="${esc(v.date||'')}"></div><div class="fld"><label for="mt-tm">Time</label><input id="mt-tm" value="${esc(v.time||'')}" placeholder="15:30"></div></div>
+  <div class="fld"><label for="mt-at">Attendees</label><input id="mt-at" value="${esc((v.attendees||[]).join(', '))}" placeholder="Shlok, Krishna, Vikram"></div>
+  <div class="fld"><label for="mt-li">Notes doc link <span class="mute small">the Gemini notes, if there are any</span></label><input id="mt-li" type="url" value="${esc(v.notesLink||'')}" placeholder="https://docs.google.com/document/d/…"></div>
+  ${m?`<div class="fld"><label for="mt-su">Summary</label><textarea id="mt-su" rows="6">${esc(v.summary||'')}</textarea></div>`:`<div class="fld"><label for="mt-no">Notes <span class="mute small">paste them here, or leave empty and process the doc on the next screen</span></label><textarea id="mt-no" rows="6"></textarea></div>`}
+  <div class="sfoot">${m&&S.isAdmin?'<button type="button" class="btn danger" data-act="tk-del" style="margin-inline-end:auto">Delete</button>':''}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">${m?'Save':'Add meeting'}</button></div></form>`);
+  S.sheetAct.del=async()=>{if(!confirm('Delete this meeting? Its tasks and decisions stay, unlinked.'))return;try{await db.doc('meetings/'+m.id).delete();closeSheet();go('meetings');toast('Deleted.')}catch(e){toast(errMsg(e))}};
+  S.onSave=async()=>{const x={title:$('#mt-ti').value.trim(),date:$('#mt-da').value,time:$('#mt-tm').value.trim(),attendees:$('#mt-at').value.split(',').map(a=>a.trim()).filter(Boolean),notesLink:$('#mt-li').value.trim()};if(!x.title)return;
+    if(m){x.summary=$('#mt-su').value.trim();if(await tSave('meetings',m.id,x)){closeSheet();toast('Saved.')}return}
+    const notes=$('#mt-no').value.trim(),id=newMid(x.date);if(notes)x.notes=notes;if(await tSave('meetings',id,x,true)){closeSheet();go('meeting-'+id);if(notes||x.notesLink)setTimeout(()=>procSheet(id),300)}}}
+
+/* meetings: Claude turns notes into a summary, decisions, tasks and updates */
+function procSheet(id){const m=mtOf(id);if(!m)return;const canDoc=m.notesLink&&S.cal.state==='ok';
+  sheet('Process meeting notes',`<form id="sf"><p class="mute small" style="margin-bottom:12px">Claude drafts the summary, the decisions and the tasks, with owners and due dates, and spots progress on tasks already on the list. Nothing is saved until you check it.</p>
+  ${m.notesLink?`<div class="acts" style="margin-bottom:10px">${canDoc?'<button type="button" class="btn sm" data-act="mt-fetch">Read the notes doc</button>':`<span class="mute small">${S.cal.state==='off'||S.cal.state==='nokey'?'Connect your Google Calendar on the Meetings page to read the notes doc here, or paste the notes below.':'Paste the notes from the doc below.'}</span>`}<a class="btn sm" href="${esc(m.notesLink)}" target="_blank" rel="noopener">Open the doc</a></div>`:''}
+  <div class="fld"><label for="mp-t">Notes or transcript</label><textarea id="mp-t" rows="12" placeholder="Paste the meeting notes or transcript">${esc(m.notes||'')}</textarea></div><div id="mp-s"></div>
+  <div class="sfoot"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri" id="mp-go">Draft with Claude</button></div></form>`);
+  S.sheetAct.fetch=async b=>{b.disabled=true;b.textContent='Reading…';try{const r=await calendar.call('doc',{url:m.notesLink});$('#mp-t').value=r.text||'';b.textContent=r.text?'Read '+(r.title||'the doc'):'The doc is empty';if(r.truncated)toast('The doc is very long; only the first part was read.')}catch(e){b.disabled=false;b.textContent='Read the notes doc';toast(e?.code==='google_denied'?'Google would not share that doc. Reconnect your calendar and allow document access, or paste the notes.':e?.message||'Could not read the doc.')}};
+  S.onSave=async()=>{const text=$('#mp-t').value.trim();if(text.length<40){toast('Paste the notes first.');return}if(!ai){toast('Claude is not available here.');return}
+    const b=$('#mp-go');b.disabled=true;b.textContent='Claude is reading…';$('#mp-s').innerHTML='<p class="mute small">This takes about half a minute.</p>';
+    try{const r=await ai.json(procPrompt(m,text),{modelTier:'default'});procReview(m,text,r)}catch(e){b.disabled=false;b.textContent='Draft with Claude';$('#mp-s').innerHTML=`<p class="small down">${esc(e?.message||'Claude could not process the notes.')}</p>`}}}
+function procPrompt(m,text){const open=S.tasks.filter(isOpen).sort(tkSort).map(t=>`${t.sid} | ${t.title} | ${t.owner} | ${t.status} | ${t.due||'no date'}`).join('\n');
+  return `You are processing the notes of a Savaya Capital meeting. Savaya is a single family office in Abu Dhabi; the team is Shlok, Krishna and Vikram.
+
+Meeting: ${m.title}
+Date: ${m.date||'unknown'}${m.time?' '+m.time:''}
+Attendees: ${(m.attendees||[]).join(', ')||'not listed'}
+
+Notes (may be machine-generated and partly garbled):
+"""
+${text.slice(0,180000)}
+"""
+
+Open tasks already on the team list (ID | title | owner | status | due):
+${open||'none'}
+
+Deals we track: ${S.deals.map(d=>d.name).join('; ')||'none'}
+Managers we track: ${S.managers.map(d=>d.name).join('; ')||'none'}
+
+Return JSON only, in this shape:
+{"summary":"4 to 8 plain sentences: what was discussed, with names, companies and numbers",
+ "decisions":[{"decision":"what was agreed, one sentence","why":"the reason given, or empty","by":"All three, or the names"}],
+ "tasks":[{"title":"short, starts with a verb","description":"one or two sentences","owner":"Shlok|Krishna|Vikram|Shared|Unassigned","priority":"Urgent|High|Medium|Low","due":"YYYY-MM-DD or empty","category":"${TCAT.join('|')}"}],
+ "updates":[{"id":"SV-0000","status":"${TST.join('|')} or empty","note":"what the meeting said about this task"}],
+ "deals":["exact names from the deals list that were discussed"],
+ "managers":["exact names from the managers list that were discussed"],
+ "unclear":"anything garbled, contradictory or needing a human check, or empty"}
+
+Rules: use only what the notes say. Leave owner Unassigned and due empty when the notes do not say; turn relative dates such as "by Friday" into dates counted from the meeting date. A decision is something agreed, not just discussed. Do not add a task that duplicates an open task above: report progress on it under updates instead. Priority High only for live deals or deadlines.`}
+function procReview(m,text,r){const ok=s=>OWN.includes(s)?s:'Unassigned',tasks=(r.tasks||[]).slice(0,30),dec=(r.decisions||[]).slice(0,20),up=(r.updates||[]).filter(u=>S.tasks.some(t=>t.sid===u.id)).slice(0,30);
+  const tk=(t,i)=>`<li class="rv-row"><input type="checkbox" checked data-rv="t${i}" aria-label="Keep task"><div><input id="rt-ti-${i}" value="${esc(t.title||'')}" aria-label="Task">
+    <div class="rv-f"><select id="rt-ow-${i}" aria-label="Owner">${opt(OWN,ok(t.owner))}</select><select id="rt-pr-${i}" aria-label="Priority">${opt(PRI,PRI.includes(t.priority)?t.priority:'Medium')}</select><input id="rt-du-${i}" type="date" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'')}" aria-label="Due"><select id="rt-ca-${i}" aria-label="Category">${opt(TCAT,TCAT.includes(t.category)?t.category:'Admin')}</select></div>${t.description?`<p class="mute small" style="margin:6px 0 0">${esc(t.description)}</p>`:''}</div></li>`;
+  $('#sh-t').textContent='Check before saving';
+  $('#sh-b').innerHTML=`<form id="sf"><div class="fld"><label for="rv-su">Summary</label><textarea id="rv-su" rows="6">${esc(r.summary||'')}</textarea></div>
+  ${r.unclear?`<div class="callout"><b>Claude flagged:</b> ${esc(r.unclear)}</div>`:''}
+  <div class="fh"><h3>Decisions</h3><span class="mute small">${dec.length}</span></div>${dec.length?`<ul class="rvl">${dec.map((d,i)=>`<li class="rv-row"><input type="checkbox" checked data-rv="d${i}" aria-label="Keep decision"><div><textarea id="rd-de-${i}" rows="2" aria-label="Decision">${esc(d.decision||'')}</textarea>${d.why?`<p class="mute small" style="margin:6px 0 0">${esc(d.why)}</p>`:''}</div></li>`).join('')}</ul>`:'<p class="mute small">None found.</p>'}
+  <div class="fh"><h3>New tasks</h3><span class="mute small">${tasks.length}</span></div>${tasks.length?`<ul class="rvl">${tasks.map(tk).join('')}</ul>`:'<p class="mute small">None found.</p>'}
+  ${up.length?`<div class="fh"><h3>Updates to existing tasks</h3><span class="mute small">${up.length}</span></div><ul class="rvl">${up.map((u,i)=>{const t=S.tasks.find(x=>x.sid===u.id);return `<li class="rv-row"><input type="checkbox" checked data-rv="u${i}" aria-label="Apply update"><div><b style="font-weight:500">${esc(t.sid)} ${esc(t.title)}</b><p class="small" style="margin:4px 0 0">${u.status&&TST.includes(u.status)&&u.status!==t.status?`${esc(t.status)} → <b style="font-weight:500">${esc(u.status)}</b>. `:''}${esc(u.note||'')}</p></div></li>`}).join('')}</ul>`:''}
+  <div class="sfoot"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri" id="rv-go">Save to the meeting</button></div></form>`;
+  $('#sh-b').addEventListener('change',e=>{const c=e.target.closest('[data-rv]');if(c)c.closest('.rv-row').classList.toggle('off',!c.checked)});
+  const on=k=>$(`[data-rv="${k}"]`)?.checked;
+  S.onSave=async()=>{const b=$('#rv-go');b.disabled=true;b.textContent='Saving…';const today=isoDay(new Date()),by=meName()||'Claude',nm=(L,n)=>(n||[]).map(x=>L.find(d=>d.name.toLowerCase()===String(x).toLowerCase())?.id).filter(Boolean);
+    try{let nt=0,nd=0,nu=0;const sids=[];
+      for(let i=0;i<tasks.length;i++){if(!on('t'+i))continue;const title=$('#rt-ti-'+i).value.trim();if(!title)continue;const sid=nextSid();sids.push(sid);
+        await db.doc('tasks/'+sid.toLowerCase()).set({sid,title,description:tasks[i].description||'',owner:$('#rt-ow-'+i).value,priority:$('#rt-pr-'+i).value,status:'Not Started',due:$('#rt-du-'+i).value,category:$('#rt-ca-'+i).value,source:'Meeting',sourceLink:m.notesLink||'',meeting:m.id,created:today,updated:today,updatedBy:by,createdAt:Date.now(),updatedAt:Date.now()});
+        S.tasks.push({id:sid.toLowerCase(),sid});nt++}
+      for(let i=0;i<dec.length;i++){if(!on('d'+i))continue;const t=$('#rd-de-'+i).value.trim();if(!t)continue;const id=nextDc();
+        await db.doc('decisions/'+id).set({date:m.date||today,decision:t,why:dec[i].why||'',by:dec[i].by||'All three',tasks:[],revisit:'',meeting:m.id,createdAt:Date.now(),updatedAt:Date.now()});S.decisions.push({id});nd++}
+      for(let i=0;i<up.length;i++){if(!on('u'+i))continue;const u=up[i],t=S.tasks.find(x=>x.sid===u.id);const d={notes:[t.notes,`${sday(m.date||today)} (${m.title}): ${u.note||''}`].filter(Boolean).join('\n'),updated:today,updatedBy:by};
+        if(u.status&&TST.includes(u.status)&&u.status!==t.status){d.status=u.status;if(u.status==='Done')d.completed=today}await db.doc('tasks/'+t.id).update({...d,updatedAt:Date.now()});nu++}
+      await db.doc('meetings/'+m.id).update({summary:$('#rv-su').value.trim(),notes:text,unclear:r.unclear||'',deals:nm(S.deals,r.deals),managers:nm(S.managers,r.managers),processedAt:Date.now(),updatedAt:Date.now()});
+      closeSheet();toast(`Saved: ${pl(nt,'new task')}, ${pl(nd,'decision')}${nu?`, ${pl(nu,'update')}`:''}.`)}
+    catch(e){b.disabled=false;b.textContent='Save to the meeting';toast(errMsg(e))}}}
+
+/* calendar */
+let calendar=null;
+async function calLoad(){if(!calendar){S.cal.state='na';rCal();return}S.cal.state='loading';rCal();
+  try{const c=await calendar.call('config');S.cal.email=c.email;if(!c.connected){S.cal.state='off';rCal();return}
+    const r=await calendar.call('events',{from:new Date(Date.now()-7*864e5).toISOString(),to:new Date(Date.now()+21*864e5).toISOString()});S.cal.events=r.events||[];S.cal.state='ok'}
+  catch(e){S.cal.state=e?.code==='no_google'?'nokey':e?.code==='not_connected'?'off':'error';S.cal.err=e?.message||'error'}rCal()}
+async function calConnect(){try{const c=await calendar.call('config'),st=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('sv-cal-state',st);
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:c.clientId,redirect_uri:location.origin+'/portal/calendar-callback',response_type:'code',scope:c.scopes,access_type:'offline',prompt:'consent',include_granted_scopes:'true',state:st,login_hint:S.meInfo?.email||''})}
+  catch(e){toast(e?.message||'Could not start the calendar connection.')}}
+async function calReturn(){let r;try{r=JSON.parse(sessionStorage.getItem('sv-cal-return')||'null');sessionStorage.removeItem('sv-cal-return')}catch(e){}if(!r)return;
+  const st=sessionStorage.getItem('sv-cal-state');sessionStorage.removeItem('sv-cal-state');
+  if(r.error){toast(r.error==='access_denied'?'Calendar not connected: access was declined on the Google screen.':'Google said: '+r.error);return}
+  if(!r.code||!st||r.state!==st){toast('That calendar sign-in could not be verified. Try connecting again.');return}
+  try{const x=await calendar.call('exchange',{code:r.code,redirectUri:location.origin+'/portal/calendar-callback'});toast('Calendar connected'+(x.email?' ('+x.email+')':'')+'.'+(x.docs?'':' Document access was not ticked, so notes docs must be pasted.'));calLoad()}
+  catch(e){toast(e?.message||'Could not connect the calendar.')}}
+function evTime(e){if(e.allDay)return 'All day';const f=d=>new Date(d).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return f(e.start)+'–'+f(e.end)}
+function rCal(){const el=$('#mt-cal');if(!el)return;const C=S.cal;$('#cal-who').textContent=C.state==='ok'&&C.email?C.email:'';
+  if(C.state==='idle'||C.state==='loading'){el.innerHTML='<p class="mute">Loading your calendar…</p>';return}
+  if(C.state==='na'){el.innerHTML='<p class="mute">The calendar is not available here.</p>';return}
+  if(C.state==='nokey'){el.innerHTML=`<p class="mute">Google Calendar is not set up for the portal yet.</p><p class="mute small">${S.isAdmin?'Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel, then redeploy. The setup guide has the steps.':'Ask an admin to finish the calendar setup.'}</p>`;return}
+  if(C.state==='off'){el.innerHTML=`<p style="margin-top:6px">See your meetings here, book new ones with a Meet link, and pull in the Gemini notes in one click.</p><p class="mute small">You sign in with Google once. Only you see your calendar here.</p><button class="btn pri" data-act="cal-connect" style="margin-top:8px">Connect Google Calendar</button>`;return}
+  if(C.state==='error'){el.innerHTML=`<p>Your calendar could not load.</p><p class="mute small">${esc(C.err)}</p><button class="btn" data-act="cal-load">Try again</button>`;return}
+  const now=Date.now(),E=C.events,byEv=id=>S.meetings.find(m=>m.eventId===id);
+  const up=E.filter(e=>new Date(e.end).getTime()>now).slice(0,14),past=E.filter(e=>new Date(e.end).getTime()<=now&&(e.notes.length||(e.attendees||[]).length>1)).reverse().slice(0,8);
+  const row=(e,isPast)=>{const rec=byEv(e.id),live=!isPast&&new Date(e.start).getTime()<=now;
+    return `<li class="ev${live?' now':''}"><time>${live?'Now':esc(evTime(e))}</time><div><b>${esc(e.title)}</b><small>${esc((e.attendees||[]).filter(a=>!a.self).slice(0,4).map(a=>a.name||a.email.split('@')[0]).join(', ')||'Just you')}${isPast&&e.notes.length?' · notes doc ready':''}</small></div><div class="acts">${!isPast&&e.meet?`<a class="btn sm" href="${esc(e.meet)}" target="_blank" rel="noopener">Join</a>`:''}${(isPast||live)&&(S.canWrite||rec)?`<button class="btn sm${isPast&&e.notes.length&&!rec?.processedAt?' pri':''}" data-act="ev-notes" data-k="${esc(e.id)}">${rec?.processedAt?'Notes':isPast&&e.notes.length?'Process notes':rec?'Notes':'Add notes'}</button>`:''}</div></li>`};
+  const days=[];for(const e of up){const k=new Date(e.start).toDateString();let d=days.find(x=>x.k===k);if(!d)days.push(d={k,at:e.start,L:[]});d.L.push(e)}
+  el.innerHTML=(days.length?days.map(d=>`<div class="fh"><h3 style="font-size:16px">${esc(actDay(d.at))}</h3></div><ul class="evl">${d.L.map(e=>row(e,false)).join('')}</ul>`).join(''):'<p class="mute">Nothing on your calendar in the next three weeks.</p>')
+    +(past.length?`<div class="fh" style="margin-top:22px"><h3 style="font-size:16px">Last 7 days</h3></div><ul class="evl">${past.map(e=>row(e,true)).join('')}</ul>`:'')
+    +`<p class="mute small" style="margin-top:14px"><button class="link small" data-act="cal-load" style="min-height:0">Refresh</button> · <button class="link small" data-act="cal-off" style="min-height:0">Disconnect</button></p>`}
+async function evNotes(id){const e=S.cal.events.find(x=>x.id===id);if(!e)return;let m=S.meetings.find(x=>x.eventId===id);
+  if(!m){if(!S.canWrite)return;const st=new Date(e.start),date=isoDay(st),mid=newMid(date);
+    const x={title:e.title,date,time:e.allDay?'':st.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),attendees:(e.attendees||[]).map(a=>a.name||a.email.split('@')[0]),eventId:e.id,eventLink:e.link,meet:e.meet||'',notesLink:e.notes[0]?.url||''};
+    if(!await tSave('meetings',mid,x,true))return;S.meetings.push(m={id:mid,...x})}
+  go('meeting-'+m.id);if(!m.processedAt&&m.notesLink&&new Date(e.end).getTime()<Date.now())setTimeout(()=>procSheet(m.id),300)}
+function bookSheet(){if(S.cal.state!=='ok'){if(S.cal.state==='off'){toast('Connect your Google Calendar first.');calConnect()}else toast(S.cal.state==='nokey'?'Google Calendar is not set up for the portal yet.':'Your calendar has not loaded yet.');return}
+  const em=[...new Set(S.cal.events.flatMap(e=>(e.attendees||[]).filter(a=>!a.self).map(a=>a.email)))].sort(),tm=new Date(Date.now()+864e5);
+  sheet('Book a meeting',`<form id="sf">
+  <div class="fld"><label for="bk-ti">Title</label><input id="bk-ti" required placeholder="Savaya daily check-in"></div>
+  <div class="grid3" style="gap:10px"><div class="fld"><label for="bk-da">Date</label><input id="bk-da" type="date" required value="${isoDay(tm)}"></div><div class="fld"><label for="bk-tm">Start</label><input id="bk-tm" type="time" required value="10:00"></div>
+  <div class="fld"><label for="bk-du">Length</label><select id="bk-du">${[15,30,45,60,90,120].map(n=>`<option value="${n}"${n===30?' selected':''}>${n<60?n+' min':n/60+' hour'+(n>60?'s':'')}</option>`).join('')}</select></div></div>
+  <div class="fld"><label for="bk-at">Guests <span class="mute small">email addresses, separated by commas</span></label><input id="bk-at" list="dl-em" placeholder="name@company.com"><datalist id="dl-em">${em.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+  <div class="fld"><label for="bk-de">Agenda</label><textarea id="bk-de" rows="3"></textarea></div>
+  <div class="fld"><label for="bk-dl">About a deal <span class="mute small">optional</span></label><select id="bk-dl"><option value="">None</option>${S.deals.filter(d=>d.stage!=='Passed').map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select></div>
+  <label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="bk-me" checked style="width:20px;height:20px">Add a Google Meet link</label>
+  <label style="display:flex;gap:10px;align-items:center;margin:6px 0 12px"><input type="checkbox" id="bk-nt" checked style="width:20px;height:20px">Email the invitation to the guests</label>
+  <div class="sfoot"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri" id="bk-go">Book it</button></div></form>`);
+  S.onSave=async()=>{const st=new Date($('#bk-da').value+'T'+$('#bk-tm').value),en=new Date(st.getTime()+$('#bk-du').value*60000),title=$('#bk-ti').value.trim();if(!title||isNaN(st))return;
+    const guests=$('#bk-at').value.split(/[,;\s]+/).filter(x=>x.includes('@')),dl=$('#bk-dl').value,notify=$('#bk-nt').checked,b=$('#bk-go');b.disabled=true;b.textContent='Booking…';
+    try{const r=await calendar.call('create',{title,start:st.toISOString(),end:en.toISOString(),attendees:guests,description:$('#bk-de').value,meet:$('#bk-me').checked,notify,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone});
+      const mid=newMid(isoDay(st));await tSave('meetings',mid,{title,date:isoDay(st),time:$('#bk-tm').value,attendees:[meName()||'Me',...guests],eventId:r.id,eventLink:r.link,meet:r.meet||'',agenda:$('#bk-de').value,deals:dl?[dl]:[]},true);
+      closeSheet();toast('Booked'+(guests.length&&notify?'. Invitations sent to '+pl(guests.length,'guest')+'.':'.'));calLoad()}
+    catch(e){b.disabled=false;b.textContent='Book it';toast(e?.message||'Could not book the meeting.')}}}
+
 /* ---------- shell: theme, menu, account, breadcrumb, go to ---------- */
-const CRG={home:'Overview',sectors:'Overview',deals:'Investments',managers:'Investments',library:'Research',ask:'Research',activity:'Admin'};
-const CRP={home:'Portfolio',sectors:'Sectors',deals:'Deals',managers:'Managers',library:'Library',ask:'Ask',activity:'Activity'};
+const CRG={home:'Overview',sectors:'Overview',deals:'Investments',managers:'Investments',meetings:'Team',tasks:'Team',decisions:'Team',library:'Research',ask:'Research',activity:'Admin'};
+const CRP={home:'Portfolio',sectors:'Sectors',deals:'Deals',managers:'Managers',meetings:'Meetings',tasks:'Tasks',decisions:'Decisions',library:'Library',ask:'Ask',activity:'Activity'};
 function crumbs(){const g=$('#cr-g'),p=$('#cr-p');if(!g)return;
-  if(R.id){const L={deal:['deals',S.deals],manager:['managers',S.managers],sector:['sectors',S.sectors]}[R.v]||['home',[]],x=L[1].find(y=>y.id===R.id);
-    g.innerHTML=`<button data-r="${L[0]}">${esc(CRP[L[0]])}</button>`;p.textContent=x?.name||'…'}
+  if(R.id){const L={deal:['deals',S.deals],manager:['managers',S.managers],sector:['sectors',S.sectors],meeting:['meetings',S.meetings]}[R.v]||['home',[]],x=L[1].find(y=>y.id===R.id);
+    g.innerHTML=`<button data-r="${L[0]}">${esc(CRP[L[0]])}</button>`;p.textContent=x?.name||x?.title||'…'}
   else{g.textContent=CRG[R.v]||'';p.textContent=CRP[R.v]||''}
   document.title=(R.id?p.textContent:CRP[R.v]||'')+' · Savaya Intelligence'}
 function themePref(){try{return localStorage.getItem('sv-theme')||'dark'}catch(e){return'dark'}}
@@ -1042,20 +1353,23 @@ function sideToggle(){if(narrow()){const o=!document.body.classList.contains('si
   $('#side-t').setAttribute('aria-label',m?'Expand the menu':'Collapse the menu');mePop(false)}
 function sideClose(){document.body.classList.remove('side-open');$('.scrim').hidden=true}
 function mePop(o){const p=$('#me-pop'),b=$('#me-b');if(o===undefined)o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))}
-function fillMe(m){if(!m)return;const n=m.name||(m.email||'').split('@')[0]||'Your account',ini=n.split(/[\s._-]+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+function fillMe(m){if(!m)return;S.meInfo=m;const n=m.name||(m.email||'').split('@')[0]||'Your account',ini=n.split(/[\s._-]+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
   $('#me-n').textContent=n;$('#me-r').textContent={admin:'Admin',member:'Member',viewer:'Viewer'}[m.role]||'Signed in';$('#me-e').textContent=m.email||'';
   const av=$('#me-av');if(m.photo){av.style.backgroundImage=`url("${m.photo.replace(/"/g,'')}")`;av.textContent=''}else av.textContent=ini||'·';
   $('#me-b').title=n+(m.email?' ('+m.email+')':'')}
 let GT=[],gtI=0;
 function gotoItems(){const P=Object.keys(CRP).filter(k=>k!=='activity'||S.isAdmin).map(k=>({l:CRP[k],t:'Page',h:k}));
-  return P.concat(S.deals.map(d=>({l:d.name,t:'Deal',h:'deal-'+d.id})),S.managers.map(m=>({l:m.name,t:'Manager',h:'manager-'+m.id})),S.sectors.map(x=>({l:x.name,t:'Sector',h:'sector-'+x.id}))).filter(x=>x.l)}
+  return P.concat(S.deals.map(d=>({l:d.name,t:'Deal',h:'deal-'+d.id})),S.managers.map(m=>({l:m.name,t:'Manager',h:'manager-'+m.id})),S.sectors.map(x=>({l:x.name,t:'Sector',h:'sector-'+x.id})),[...S.meetings].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(m=>({l:m.title+(m.date?' · '+sday(m.date):''),t:'Meeting',h:'meeting-'+m.id})),S.tasks.filter(isOpen).map(t=>({l:t.sid+' '+t.title,t:'Task',h:'tasks',fn:()=>tkSheet(t.id)}))).filter(x=>x.l)}
 function gotoOpen(){sideClose();mePop(false);$('#goto').hidden=false;const i=$('#gt-in');i.value='';gotoList();i.focus()}
 function gotoClose(){$('#goto').hidden=true}
 function gotoList(){const q=$('#gt-in').value.trim().toLowerCase(),A=gotoItems();GT=(q?A.filter(x=>x.l.toLowerCase().includes(q)).sort((a,b)=>a.l.toLowerCase().indexOf(q)-b.l.toLowerCase().indexOf(q)):A).slice(0,40);gtI=0;gotoPaint()}
 function gotoPaint(){$('#gt-l').innerHTML=GT.length?GT.map((x,i)=>`<li role="option" id="gt-${i}" data-i="${i}" aria-selected="${i===gtI}"><span>${esc(x.l)}</span><small>${esc(x.t)}</small></li>`).join(''):'<li class="mute">Nothing matches.</li>';
   $('#gt-in').setAttribute('aria-activedescendant',GT.length?'gt-'+gtI:'');document.getElementById('gt-'+gtI)?.scrollIntoView({block:'nearest'})}
-function gotoPick(i){const x=GT[i];if(!x)return;gotoClose();go(x.h)}
+function gotoPick(i){const x=GT[i];if(!x)return;gotoClose();go(x.h);if(x.fn)setTimeout(x.fn,60)}
 $('#gt-in').addEventListener('input',gotoList);
+$('#tk-q').addEventListener('input',e=>{S.tk.q=e.target.value;rTasks()});
+$('#dc-q').addEventListener('input',e=>{S.dc.q=e.target.value;rDec()});
+$('#mt-q').addEventListener('input',e=>{S.mt.q=e.target.value;rMeetings()});
 $('#gt-in').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(GT.length){gtI=(gtI+(e.key==='ArrowDown'?1:-1)+GT.length)%GT.length;gotoPaint()}}else if(e.key==='Enter'){e.preventDefault();gotoPick(gtI)}});
 $('#gt-l').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)gotoPick(+li.dataset.i)});
 $('#goto').addEventListener('click',e=>{if(e.target.id==='goto')gotoClose()});
@@ -1503,6 +1817,25 @@ async function act(a,t){const r=cur(),k=t.dataset.k;
   case 'lib-imp':if(W())libImpSheet();break;
   case 'act-load':actLoad();break;
   case 'me':mePop();break;
+  case 'tk-new':if(W())tkSheet(null,{meeting:k||''});break;
+  case 'tk-edit':tkSheet(k);break;
+  case 'tk-del':S.sheetAct.del?.();break;
+  case 'tk-f':S.tk.f=k;S.tk.all='';rTasks();break;
+  case 'tk-all':S.tk.all=k;rTasks();break;
+  case 'mt-more':S.mt.n=(S.mt.n||25)+50;rMeetings();break;
+  case 'tk-own':S.tk.own=S.tk.own===k?'':k;rTasks();break;
+  case 'dc-new':if(W())dcSheet(null,{meeting:k||''});break;
+  case 'dc-edit':if(W())dcSheet(k);break;
+  case 'dc-f':S.dc.f=k;rDec();break;
+  case 'mt-new':if(W())mtSheet();break;
+  case 'mt-edit':if(W())mtSheet(cur());break;
+  case 'mt-proc':if(W())procSheet(R.id);break;
+  case 'mt-fetch':S.sheetAct.fetch?.(t);break;
+  case 'mt-book':if(W())bookSheet();break;
+  case 'ev-notes':evNotes(k);break;
+  case 'cal-connect':calConnect();break;
+  case 'cal-load':calLoad();break;
+  case 'cal-off':if(confirm('Disconnect your Google Calendar from the portal?'))calendar.call('disconnect').then(()=>{S.cal.state='off';rCal();toast('Calendar disconnected.')},e=>toast(e?.message||'Could not disconnect.'));break;
   case 'theme':applyTheme(k);break;
   case 'theme-t':applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');break;
   case 'side':sideToggle();break;

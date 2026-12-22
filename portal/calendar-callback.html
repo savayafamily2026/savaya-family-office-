@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connecting your calendar</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#100e0c;color:#f3eee8;font:16px/1.5 system-ui,-apple-system,sans-serif}</style>
+</head>
+<body>
+<p id="m">Connecting your calendar…</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var msg = { type: 'savaya-calendar', code: q.get('code') || '', state: q.get('state') || '', error: q.get('error') || '' };
+  try { sessionStorage.setItem('sv-cal-return', JSON.stringify(msg)); } catch (e) {}
+  location.replace('/portal/#meetings');
+})();
+</script>
+</body>
+</html>

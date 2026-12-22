@@ -305,7 +305,22 @@
     }
   };
 
-  const namespaces = { db, user, sample, assets, library, access };
+  /* ---------- Google Calendar, through /api/savaya-calendar ---------- */
+  const calendar = {
+    async call(action, data) {
+      const { data: { session } } = await sb.auth.getSession();
+      const r = await fetch(CFG.calendarApi || '/api/savaya-calendar', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (session && session.access_token) },
+        body: JSON.stringify({ ...(data || {}), action })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw { code: j.code || (r.status === 404 ? 'no_google' : 'error'), status: r.status, message: j.error || (r.status === 404 ? 'The calendar function is not deployed yet.' : 'Calendar request failed (' + r.status + ')') };
+      return j;
+    }
+  };
+
+  const namespaces = { db, user, sample, assets, library, access, calendar };
   window.SavayaBackend = {
     use: async (name) => { await ready; return namespaces[name] || null; },
     openFile,
