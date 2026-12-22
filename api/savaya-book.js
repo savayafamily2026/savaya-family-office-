@@ -45,7 +45,9 @@ export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   try {
     if (req.method !== 'POST') throw new Fail(405, 'POST only');
-    const { SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, BOOKING_KEY } = process.env;
+    const clean = (v) => String(v || '').replace(/\s+/g, '').replace(/^["']|["']$/g, '');
+    const SUPABASE_URL = clean(process.env.SUPABASE_URL), SUPABASE_ANON_KEY = clean(process.env.SUPABASE_ANON_KEY), BOOKING_KEY = clean(process.env.BOOKING_KEY);
+    const GOOGLE_CLIENT_ID = clean(process.env.GOOGLE_CLIENT_ID), GOOGLE_CLIENT_SECRET = clean(process.env.GOOGLE_CLIENT_SECRET);
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !BOOKING_KEY) throw new Fail(503, 'Booking is not set up yet.');
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';

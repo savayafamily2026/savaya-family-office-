@@ -33,7 +33,9 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') throw new Fail(405, 'POST only');
     const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
     if (!token || token === 'undefined') throw new Fail(401, 'Sign in first');
-    const { SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = process.env;
+    const clean = (v) => String(v || '').replace(/\s+/g, '').replace(/^["']|["']$/g, '');
+    const SUPABASE_URL = clean(process.env.SUPABASE_URL), SUPABASE_ANON_KEY = clean(process.env.SUPABASE_ANON_KEY);
+    const GOOGLE_CLIENT_ID = clean(process.env.GOOGLE_CLIENT_ID), GOOGLE_CLIENT_SECRET = clean(process.env.GOOGLE_CLIENT_SECRET);
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) throw new Fail(503, 'Server is missing its Supabase settings');
     if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) throw new Fail(503, 'Calendar is not set up yet: add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel', 'no_google');
 
