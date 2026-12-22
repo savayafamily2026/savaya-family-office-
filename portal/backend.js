@@ -12,12 +12,20 @@
   });
   const never = new Promise(() => {});
 
+  // Access log: best effort, never blocks the page. Admins read it on the Activity page.
+  const logEvent = (event, detail) => sb.rpc('log_event', { p_event: event, p_detail: detail || {} }).then(() => {}, () => {});
+
   // Sign-in gate: no session → login page; signed in but not on the list → login page with a note.
   const ready = (async () => {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { location.replace(CFG.loginPath); return never; }
     const { data: role, error } = await sb.rpc('member_role');
-    if (error || !role) { await sb.auth.signOut(); location.replace(CFG.loginPath + '?denied=1'); return never; }
+    if (error || !role) {
+      await logEvent('sign_in_refused', { session: session.user.last_sign_in_at });
+      await sb.auth.signOut(); location.replace(CFG.loginPath + '?denied=1'); return never;
+    }
+    logEvent('sign_in', { session: session.user.last_sign_in_at });
+    try { if (!sessionStorage.getItem('sv-visit')) { sessionStorage.setItem('sv-visit', '1'); logEvent('visit', { page: location.hash.slice(1) || 'home' }); } } catch (e) {}
     return { session, role, uid: session.user.id };
   })();
 
@@ -145,7 +153,10 @@
   /* ---------- user ---------- */
   const user = {
     id: async () => (await ready).uid,
-    me: async () => ({ id: (await ready).uid }),
+    async me() {
+      const { session, role, uid } = await ready, u = session.user, md = u.user_metadata || {};
+      return { id: uid, email: u.email, name: md.full_name || md.name || '', photo: md.avatar_url || md.picture || '', role };
+    },
     isOwner: async () => (await ready).role === 'admin',
     canEdit: async () => (await ready).role === 'admin',
     can: async (what) => (what === 'data.write' ? (await ready).role !== 'viewer' : null),
@@ -239,7 +250,11 @@
   const rpcErr = (e) => ({ code: 'error', message: (e && e.message) || String(e) });
   const library = {
     async unlocked() { const { data, error } = await sb.rpc('library_unlocked'); if (error) throw rpcErr(error); return !!data; },
-    async unlock(code) { const { data, error } = await sb.rpc('unlock_library', { p_code: code }); if (error) throw rpcErr(error); return !!data; },
+    async unlock(code) {
+      const { data, error } = await sb.rpc('unlock_library', { p_code: code });
+      if (error) { if (/too many/i.test(error.message || '')) logEvent('library_blocked', {}); throw rpcErr(error); }
+      return !!data;
+    },
     async lock() { const { error } = await sb.rpc('lock_library'); if (error) throw rpcErr(error); },
     async setCode(oldCode, newCode) {
       const { data, error } = await sb.rpc('set_library_code', { p_old: oldCode, p_new: newCode });
@@ -259,30 +274,42 @@
         file_path: path, file_name: file.name, size_bytes: file.size, content_type: file.type || null, uploaded_by: me
       });
       if (error) { await sb.storage.from('library').remove([path]); throw rpcErr(error); }
+      logEvent('library_upload', { title: meta.title || file.name, folder: meta.folder || 'General' });
     },
     async update(id, patch) { const { error } = await sb.from('library_docs').update(patch).eq('id', id); if (error) throw rpcErr(error); },
     async remove(doc) {
       const s = await sb.storage.from('library').remove([doc.file_path]); if (s.error) throw rpcErr(s.error);
       const { error } = await sb.from('library_docs').delete().eq('id', doc.id); if (error) throw rpcErr(error);
+      logEvent('library_delete', { title: doc.title, folder: doc.folder });
     },
     async download(doc) {
       const { data, error } = await sb.storage.from('library').download(doc.file_path);
       if (error || !data) throw rpcErr(error || 'Could not download the file');
+      logEvent('library_download', { title: doc.title, folder: doc.folder });
       return data;
     },
     async open(doc) {
       const w = window.open('', '_blank');
       const { data, error } = await sb.storage.from('library').createSignedUrl(doc.file_path, 120);
       if (error || !data) { if (w) w.close(); throw rpcErr(error || 'Could not open this file.'); }
+      logEvent('library_open', { title: doc.title, folder: doc.folder });
       if (w) w.location.href = data.signedUrl; else location.href = data.signedUrl;
     }
   };
 
-  const namespaces = { db, user, sample, assets, library };
+  /* ---------- access log (admins only; the database refuses everyone else) ---------- */
+  const access = {
+    async list(limit = 1000) {
+      const { data, error } = await sb.from('access_log').select('id,at,email,event,detail,ip,device').order('at', { ascending: false }).limit(limit);
+      if (error) throw rpcErr(error); return data || [];
+    }
+  };
+
+  const namespaces = { db, user, sample, assets, library, access };
   window.SavayaBackend = {
     use: async (name) => { await ready; return namespaces[name] || null; },
     openFile,
-    signOut: async () => { await sb.auth.signOut(); location.replace(CFG.loginPath); },
+    signOut: async () => { await logEvent('sign_out', {}); await sb.auth.signOut(); location.replace(CFG.loginPath); },
     whoami: async () => { const r = await ready; return { email: r.session.user.email, role: r.role }; }
   };
 })();
