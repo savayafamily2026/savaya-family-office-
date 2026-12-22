@@ -364,7 +364,7 @@ ul.nx,ol.feed,ul.mc{list-style:none;margin:0;padding:0}
 .kvx{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;font-size:15px}.kvx dt{color:var(--mute)}.kvx dd{margin:0}
 .fh{display:flex;align-items:baseline;gap:10px;margin:18px 0 6px}.fh h3{font-size:18px}
 </style>
-<section id="v-meetings" class="view" hidden><div class="band"><div class="row-h"><h2>Meetings</h2><div class="acts w"><button class="btn" data-act="mt-new">Add notes</button><button class="btn pri" data-act="mt-book">Book a meeting</button></div></div>
+<section id="v-meetings" class="view" hidden><div class="band"><div class="row-h"><h2>Meetings</h2><div class="acts w"><button class="btn" data-act="bk-copy">Copy booking link</button><button class="btn" data-act="mt-new">Add notes</button><button class="btn pri" data-act="mt-book">Book a meeting</button></div></div>
 <p class="mute">Your calendar, the notes from each meeting, and the tasks and decisions that came out of them.</p></div>
 <div class="band dgrid" style="padding-top:0">
 <div class="panel c5"><div class="row-h" style="margin-bottom:6px"><h3>Your calendar</h3><span class="mute small" id="cal-who"></span></div><div id="mt-cal"></div></div>
@@ -1832,6 +1832,7 @@ async function act(a,t){const r=cur(),k=t.dataset.k;
   case 'mt-proc':if(W())procSheet(R.id);break;
   case 'mt-fetch':S.sheetAct.fetch?.(t);break;
   case 'mt-book':if(W())bookSheet();break;
+  case 'bk-copy':{const u=location.origin+'/book';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Copied '+u+'. Share it with anyone who wants a call.'),()=>toast('Your booking link: '+u))}break;
   case 'ev-notes':evNotes(k);break;
   case 'cal-connect':calConnect();break;
   case 'cal-load':calLoad();break;
